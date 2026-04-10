@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\CrisLvnSignal\bin\Release\CrisLvnSignal.deps.json
+F:\Documents\ATASIndicator\CrisLvnSignal\bin\Release\CrisLvnSignal.dll
+F:\Documents\ATASIndicator\CrisLvnSignal\bin\Release\CrisLvnSignal.pdb
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.dll
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\refint\CrisLvnSignal.dll
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\CrisLvnSignal.pdb
+F:\Documents\ATASIndicator\CrisLvnSignal\obj\Release\ref\CrisLvnSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\CrisLvnSignal.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\CrisLvnSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\CrisLvnSignal.pdb

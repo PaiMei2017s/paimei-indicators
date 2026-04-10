@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "sGUIHgyBXLw=",
+  "success": true,
+  "projectFilePath": "F:\\Documents\\ATASIndicator\\AbsorptionPai\\AbsorptionPai.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Bernd Schweigert\\.nuget\\packages\\microsoft.win32.systemevents\\10.0.0\\microsoft.win32.systemevents.10.0.0.nupkg.sha512",
+    "C:\\Users\\Bernd Schweigert\\.nuget\\packages\\system.drawing.common\\10.0.0\\system.drawing.common.10.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}

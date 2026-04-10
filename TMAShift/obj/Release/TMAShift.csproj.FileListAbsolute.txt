@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\TMAShift\bin\Release\TMAShift.deps.json
+F:\Documents\ATASIndicator\TMAShift\bin\Release\TMAShift.dll
+F:\Documents\ATASIndicator\TMAShift\bin\Release\TMAShift.pdb
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.AssemblyInfo.cs
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.dll
+F:\Documents\ATASIndicator\TMAShift\obj\Release\refint\TMAShift.dll
+F:\Documents\ATASIndicator\TMAShift\obj\Release\TMAShift.pdb
+F:\Documents\ATASIndicator\TMAShift\obj\Release\ref\TMAShift.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TMAShift.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TMAShift.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TMAShift.pdb

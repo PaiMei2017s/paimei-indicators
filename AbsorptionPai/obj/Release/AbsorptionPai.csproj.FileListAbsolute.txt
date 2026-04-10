@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\AbsorptionPai\bin\Release\AbsorptionPai.deps.json
+F:\Documents\ATASIndicator\AbsorptionPai\bin\Release\AbsorptionPai.dll
+F:\Documents\ATASIndicator\AbsorptionPai\bin\Release\AbsorptionPai.pdb
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.AssemblyInfo.cs
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.dll
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\refint\AbsorptionPai.dll
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\AbsorptionPai.pdb
+F:\Documents\ATASIndicator\AbsorptionPai\obj\Release\ref\AbsorptionPai.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\AbsorptionPai.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\AbsorptionPai.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\AbsorptionPai.pdb

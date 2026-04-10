@@ -1,0 +1,24 @@
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\bin\Release\ImbalanceLevelsWH.deps.json
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\bin\Release\ImbalanceLevelsWH.dll
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\bin\Release\ImbalanceLevelsWH.pdb
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.AssemblyInfo.cs
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.dll
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\refint\ImbalanceLevelsWH.dll
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ImbalanceLevelsWH.pdb
+F:\Documents\ATASIndicator\ImbalanceLevelsWH\obj\Release\ref\ImbalanceLevelsWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalanceLevelsWH.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalanceLevelsWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalanceLevelsWH.pdb
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.AssemblyInfo.cs
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.dll
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\refint\ImbalanceLevelsWH.dll
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ImbalanceLevelsWH.pdb
+F:\Documents\ATASIndicator\ImbalanceLevelsWH_old\obj\Release\ref\ImbalanceLevelsWH.dll

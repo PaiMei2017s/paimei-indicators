@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "dgSpecHash": "JKP7YXTpA4Q=",
+  "success": true,
+  "projectFilePath": "F:\\Documents\\ATASIndicator\\PaiMeiConfluence\\PaiMeiConfluence.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Bernd Schweigert\\.nuget\\packages\\system.drawing.common\\10.0.0\\system.drawing.common.10.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference System.Drawing.Common wird nicht gekürzt. Erwägen Sie, dieses Paket aus Ihren Abhängigkeiten zu entfernen, da es wahrscheinlich nicht erforderlich ist.",
+      "projectPath": "F:\\Documents\\ATASIndicator\\PaiMeiConfluence\\PaiMeiConfluence.csproj",
+      "warningLevel": 1,
+      "filePath": "F:\\Documents\\ATASIndicator\\PaiMeiConfluence\\PaiMeiConfluence.csproj",
+      "libraryId": "System.Drawing.Common",
+      "targetGraphs": [
+        "net10.0-windows7.0"
+      ]
+    }
+  ]
+}

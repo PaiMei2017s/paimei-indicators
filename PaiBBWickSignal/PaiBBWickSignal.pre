@@ -1,0 +1,267 @@
+// PaiBBWickSignal v1.0
+// SELL: oberer Wick berührt/durchsticht oberes BB, Kerzenkörper bleibt darunter
+// BUY:  unterer Wick berührt/durchsticht unteres BB, Kerzenkörper bleibt darüber
+// © PaiMei 2026
+
+using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Windows.Media;
+using ATAS.Indicators;
+using ATAS.Indicators.Technical;
+
+namespace ATAS.Indicators.Technical
+{
+    [DisplayName("PaiBBWickSignal v1.0")]
+    [Category("PaiMei")]
+    [Description("BB Wick BUY/SELL Signal (PaiMei 2026)")]
+    public class PaiBBWickSignal : Indicator
+    {
+        // ─────────────────────────────────────────────────────────────────
+        // SETTINGS — BOLLINGER BAND
+        // ─────────────────────────────────────────────────────────────────
+        private int     _bbPeriod = 20;
+        private decimal _bbMult   = 2.0m;
+
+        [Display(Name = "BB Periode", GroupName = "Bollinger Band", Order = 1)]
+        [Range(2, 200)]
+        public int BBPeriod
+        {
+            get => _bbPeriod;
+            set { _bbPeriod = Math.Clamp(value, 2, 200); RecalculateValues(); }
+        }
+
+        [Display(Name = "BB Multiplikator", GroupName = "Bollinger Band", Order = 2)]
+        [Range(0.1, 5.0)]
+        public decimal BBMultiplier
+        {
+            get => _bbMult;
+            set { _bbMult = Math.Clamp(value, 0.1m, 5.0m); RecalculateValues(); }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // SETTINGS — SIGNAL FILTER
+        // ─────────────────────────────────────────────────────────────────
+        private bool _requireWickOnly = true;  // true = nur Wick darf BB berühren (Körper darunter/darüber)
+                                               // false = auch Körper-Berührung gilt als Signal
+        private bool _enableSell = true;
+        private bool _enableBuy  = true;
+        private int  _arrowOffset = 3;
+
+        [Display(Name = "Nur Wick (Körper muss inner BB bleiben)", GroupName = "Signal Filter", Order = 10)]
+        public bool RequireWickOnly
+        {
+            get => _requireWickOnly;
+            set { _requireWickOnly = value; RecalculateValues(); }
+        }
+
+        [Display(Name = "SELL Signal aktiv", GroupName = "Signal Filter", Order = 11)]
+        public bool EnableSell
+        {
+            get => _enableSell;
+            set { _enableSell = value; RecalculateValues(); }
+        }
+
+        [Display(Name = "BUY Signal aktiv", GroupName = "Signal Filter", Order = 12)]
+        public bool EnableBuy
+        {
+            get => _enableBuy;
+            set { _enableBuy = value; RecalculateValues(); }
+        }
+
+        [Display(Name = "Pfeil Abstand (Punkte)", GroupName = "Signal Filter", Order = 13)]
+        [Range(0, 50)]
+        public int ArrowOffset
+        {
+            get => _arrowOffset;
+            set { _arrowOffset = Math.Clamp(value, 0, 50); }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // SETTINGS — DARSTELLUNG
+        // ─────────────────────────────────────────────────────────────────
+        private Color _sellColor    = Colors.Red;
+        private Color _buyColor     = Colors.Lime;
+        private Color _bbUpperColor = Color.FromRgb(255, 80,  80);
+        private Color _bbLowerColor = Color.FromRgb(80,  200, 80);
+        private Color _bbMidColor   = Color.FromRgb(150, 150, 150);
+
+        [Display(Name = "SELL Pfeil Farbe",   GroupName = "Darstellung", Order = 20)]
+        public Color SellColor
+        {
+            get => _sellColor;
+            set { _sellColor = value; ((ValueDataSeries)DataSeries[0]).Color = value; }
+        }
+
+        [Display(Name = "BUY Pfeil Farbe",    GroupName = "Darstellung", Order = 21)]
+        public Color BuyColor
+        {
+            get => _buyColor;
+            set { _buyColor = value; ((ValueDataSeries)DataSeries[1]).Color = value; }
+        }
+
+        [Display(Name = "BB Oberes Band",     GroupName = "Darstellung", Order = 22)]
+        public Color BBUpperColor
+        {
+            get => _bbUpperColor;
+            set { _bbUpperColor = value; ((ValueDataSeries)DataSeries[2]).Color = value; }
+        }
+
+        [Display(Name = "BB Mittleres Band",  GroupName = "Darstellung", Order = 23)]
+        public Color BBMidColor
+        {
+            get => _bbMidColor;
+            set { _bbMidColor = value; ((ValueDataSeries)DataSeries[3]).Color = value; }
+        }
+
+        [Display(Name = "BB Unteres Band",    GroupName = "Darstellung", Order = 24)]
+        public Color BBLowerColor
+        {
+            get => _bbLowerColor;
+            set { _bbLowerColor = value; ((ValueDataSeries)DataSeries[4]).Color = value; }
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // DATA SERIES
+        // ─────────────────────────────────────────────────────────────────
+        private readonly ValueDataSeries     _sellArrow;
+        private readonly ValueDataSeries     _buyArrow;
+        private readonly ValueDataSeries     _upperBandSeries;
+        private readonly ValueDataSeries     _midBandSeries;
+        private readonly ValueDataSeries     _lowerBandSeries;
+        private readonly PaintbarsDataSeries _paintBars;
+
+        // ─────────────────────────────────────────────────────────────────
+        // CONSTRUCTOR
+        // ─────────────────────────────────────────────────────────────────
+        public PaiBBWickSignal() : base(true)
+        {
+            _sellArrow = new ValueDataSeries("SELL Signal")
+            {
+                VisualType    = VisualMode.DownArrow,
+                Color         = _sellColor,
+                Width         = 3,
+                ShowZeroValue = false
+            };
+
+            _buyArrow = new ValueDataSeries("BUY Signal")
+            {
+                VisualType    = VisualMode.UpArrow,
+                Color         = _buyColor,
+                Width         = 3,
+                ShowZeroValue = false
+            };
+
+            _upperBandSeries = new ValueDataSeries("BB Oben")
+            {
+                VisualType    = VisualMode.Line,
+                Color         = _bbUpperColor,
+                Width         = 1,
+                ShowZeroValue = false
+            };
+
+            _midBandSeries = new ValueDataSeries("BB Mitte")
+            {
+                VisualType    = VisualMode.Line,
+                Color         = _bbMidColor,
+                Width         = 1,
+                ShowZeroValue = false,
+                LineDashStyle = OFT.Rendering.Settings.LineDashStyle.Dash
+            };
+
+            _lowerBandSeries = new ValueDataSeries("BB Unten")
+            {
+                VisualType    = VisualMode.Line,
+                Color         = _bbLowerColor,
+                Width         = 1,
+                ShowZeroValue = false
+            };
+
+            _paintBars = new PaintbarsDataSeries("PaintBars");
+
+            DataSeries[0] = _sellArrow;
+            DataSeries.Add(_buyArrow);
+            DataSeries.Add(_upperBandSeries);
+            DataSeries.Add(_midBandSeries);
+            DataSeries.Add(_lowerBandSeries);
+            DataSeries.Add(_paintBars);
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // BOLLINGER BAND — manuelle Berechnung
+        // ─────────────────────────────────────────────────────────────────
+        private (decimal upper, decimal mid, decimal lower) CalcBB(int bar)
+        {
+            if (bar < _bbPeriod - 1) return (0m, 0m, 0m);
+
+            decimal sum = 0m;
+            for (int i = 0; i < _bbPeriod; i++)
+                sum += GetCandle(bar - i).Close;
+            decimal sma = sum / _bbPeriod;
+
+            decimal varSum = 0m;
+            for (int i = 0; i < _bbPeriod; i++)
+            {
+                decimal diff = GetCandle(bar - i).Close - sma;
+                varSum += diff * diff;
+            }
+            decimal stdDev = (decimal)Math.Sqrt((double)(varSum / _bbPeriod));
+            decimal band   = _bbMult * stdDev;
+
+            return (sma + band, sma, sma - band);
+        }
+
+        // ─────────────────────────────────────────────────────────────────
+        // CALCULATION
+        // ─────────────────────────────────────────────────────────────────
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            _sellArrow[bar]      = 0m;
+            _buyArrow[bar]       = 0m;
+            _upperBandSeries[bar] = 0m;
+            _midBandSeries[bar]   = 0m;
+            _lowerBandSeries[bar] = 0m;
+            _paintBars[bar]      = Colors.Transparent;
+
+            if (bar < _bbPeriod) return;
+
+            var (upperBB, midBB, lowerBB) = CalcBB(bar);
+            if (upperBB <= 0m) return;
+
+            // BB Linien immer zeichnen
+            _upperBandSeries[bar] = upperBB;
+            _midBandSeries[bar]   = midBB;
+            _lowerBandSeries[bar] = lowerBB;
+
+            var     candle        = GetCandle(bar);
+            decimal bodyHigh      = Math.Max(candle.Open, candle.Close);
+            decimal bodyLow       = Math.Min(candle.Open, candle.Close);
+
+            // ── SELL: Oberer Wick berührt/durchsticht Upper BB ──────────
+            if (_enableSell)
+            {
+                bool wickTouchesUBB = candle.High >= upperBB;
+                bool bodyCondition  = _requireWickOnly ? bodyHigh < upperBB : true;
+
+                if (wickTouchesUBB && bodyCondition)
+                {
+                    _sellArrow[bar] = candle.High + (decimal)_arrowOffset;
+                    _paintBars[bar] = _sellColor;
+                }
+            }
+
+            // ── BUY: Unterer Wick berührt/durchsticht Lower BB ──────────
+            if (_enableBuy)
+            {
+                bool wickTouchesLBB = candle.Low <= lowerBB;
+                bool bodyCondition  = _requireWickOnly ? bodyLow > lowerBB : true;
+
+                if (wickTouchesLBB && bodyCondition)
+                {
+                    _buyArrow[bar] = candle.Low - (decimal)_arrowOffset;
+                    _paintBars[bar] = _buyColor;
+                }
+            }
+        }
+    }
+}

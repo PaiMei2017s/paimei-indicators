@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiAccountStats\bin\Release\PaiAccountStats.deps.json
+F:\Documents\ATASIndicator\PaiAccountStats\bin\Release\PaiAccountStats.dll
+F:\Documents\ATASIndicator\PaiAccountStats\bin\Release\PaiAccountStats.pdb
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.dll
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\refint\PaiAccountStats.dll
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\PaiAccountStats.pdb
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\ref\PaiAccountStats.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAccountStats.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAccountStats.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAccountStats.pdb

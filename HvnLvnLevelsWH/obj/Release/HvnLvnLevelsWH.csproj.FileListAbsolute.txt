@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\bin\Release\HvnLvnLevelsWH.deps.json
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\bin\Release\HvnLvnLevelsWH.dll
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\bin\Release\HvnLvnLevelsWH.pdb
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.AssemblyInfo.cs
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.dll
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\refint\HvnLvnLevelsWH.dll
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\HvnLvnLevelsWH.pdb
+F:\Documents\ATASIndicator\HvnLvnLevelsWH\obj\Release\ref\HvnLvnLevelsWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\HvnLvnLevelsWH.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\HvnLvnLevelsWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\HvnLvnLevelsWH.pdb

@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.AssemblyInfo.cs
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\bin\Release\EMA9_NW_Confluence.deps.json
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\bin\Release\EMA9_NW_Confluence.dll
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\bin\Release\EMA9_NW_Confluence.pdb
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.dll
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\refint\EMA9_NW_Confluence.dll
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\EMA9_NW_Confluence.pdb
+F:\Documents\ATASIndicator\EMA9_NW_Confluence\obj\Release\ref\EMA9_NW_Confluence.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\EMA9_NW_Confluence.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\EMA9_NW_Confluence.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\EMA9_NW_Confluence.pdb

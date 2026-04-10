@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiMeiConfluence\bin\Release\PaiMeiConfluence.deps.json
+F:\Documents\ATASIndicator\PaiMeiConfluence\bin\Release\PaiMeiConfluence.dll
+F:\Documents\ATASIndicator\PaiMeiConfluence\bin\Release\PaiMeiConfluence.pdb
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.dll
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\refint\PaiMeiConfluence.dll
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\PaiMeiConfluence.pdb
+F:\Documents\ATASIndicator\PaiMeiConfluence\obj\Release\ref\PaiMeiConfluence.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiConfluence.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiConfluence.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiConfluence.pdb

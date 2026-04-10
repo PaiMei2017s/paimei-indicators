@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiGhost\bin\Release\PaiGhost.deps.json
+F:\Documents\ATASIndicator\PaiGhost\bin\Release\PaiGhost.dll
+F:\Documents\ATASIndicator\PaiGhost\bin\Release\PaiGhost.pdb
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.dll
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\refint\PaiGhost.dll
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\PaiGhost.pdb
+F:\Documents\ATASIndicator\PaiGhost\obj\Release\ref\PaiGhost.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiGhost.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiGhost.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiGhost.pdb

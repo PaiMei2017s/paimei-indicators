@@ -1,0 +1,15 @@
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.csproj.AssemblyReference.cache
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.AssemblyInfoInputs.cache
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.AssemblyInfo.cs
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.csproj.CoreCompileInputs.cache
+F:\Documents\AtasIndicator\PinBarProWH\bin\Release\PinBarProWH.deps.json
+F:\Documents\AtasIndicator\PinBarProWH\bin\Release\PinBarProWH.dll
+F:\Documents\AtasIndicator\PinBarProWH\bin\Release\PinBarProWH.pdb
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.dll
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\refint\PinBarProWH.dll
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\PinBarProWH.pdb
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\ref\PinBarProWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PinBarProWH.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PinBarProWH.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PinBarProWH.pdb

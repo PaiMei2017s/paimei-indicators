@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiWyckoff\bin\Release\PaiWyckoff.deps.json
+F:\Documents\ATASIndicator\PaiWyckoff\bin\Release\PaiWyckoff.dll
+F:\Documents\ATASIndicator\PaiWyckoff\bin\Release\PaiWyckoff.pdb
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.dll
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\refint\PaiWyckoff.dll
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\PaiWyckoff.pdb
+F:\Documents\ATASIndicator\PaiWyckoff\obj\Release\ref\PaiWyckoff.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWyckoff.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWyckoff.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWyckoff.pdb

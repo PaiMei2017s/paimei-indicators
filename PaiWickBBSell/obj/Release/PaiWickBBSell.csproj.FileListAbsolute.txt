@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiWickBBSell\bin\Release\PaiWickBBSell.deps.json
+F:\Documents\ATASIndicator\PaiWickBBSell\bin\Release\PaiWickBBSell.dll
+F:\Documents\ATASIndicator\PaiWickBBSell\bin\Release\PaiWickBBSell.pdb
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.dll
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\refint\PaiWickBBSell.dll
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\PaiWickBBSell.pdb
+F:\Documents\ATASIndicator\PaiWickBBSell\obj\Release\ref\PaiWickBBSell.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWickBBSell.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWickBBSell.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiWickBBSell.pdb

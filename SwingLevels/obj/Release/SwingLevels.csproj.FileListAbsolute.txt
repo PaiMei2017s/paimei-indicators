@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\SwingLevels\bin\Release\SwingLevels.deps.json
+F:\Documents\ATASIndicator\SwingLevels\bin\Release\SwingLevels.dll
+F:\Documents\ATASIndicator\SwingLevels\bin\Release\SwingLevels.pdb
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.AssemblyInfo.cs
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.dll
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\refint\SwingLevels.dll
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\SwingLevels.pdb
+F:\Documents\ATASIndicator\SwingLevels\obj\Release\ref\SwingLevels.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\SwingLevels.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\SwingLevels.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\SwingLevels.pdb

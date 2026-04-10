@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiNotes\bin\Release\PaiNotes.deps.json
+F:\Documents\ATASIndicator\PaiNotes\bin\Release\PaiNotes.dll
+F:\Documents\ATASIndicator\PaiNotes\bin\Release\PaiNotes.pdb
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.dll
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\refint\PaiNotes.dll
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\PaiNotes.pdb
+F:\Documents\ATASIndicator\PaiNotes\obj\Release\ref\PaiNotes.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiNotes.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiNotes.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiNotes.pdb

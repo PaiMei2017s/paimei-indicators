@@ -1,0 +1,97 @@
+╔══════════════════════════════════════════════════════════════════╗
+║       PaiMei Dashboard — Integrations-Anleitung                 ║
+╚══════════════════════════════════════════════════════════════════╝
+
+SCHRITT 1: PaiMeiStatusWriter.cs kopieren
+─────────────────────────────────────────
+Die Datei PaiMeiStatusWriter.cs muss in JEDEM Indikator-Projektordner
+liegen UND in der jeweiligen .csproj eingetragen sein:
+
+  <ItemGroup>
+    <Compile Include="PaiMeiStatusWriter.cs" />
+  </ItemGroup>
+
+
+SCHRITT 2: Status-Aufruf in jedem Indikator ergänzen
+─────────────────────────────────────────────────────
+Am Ende von TrackPosition() (oder OnCalculate, bar==CurrentBar-1)
+folgenden Aufruf ergänzen:
+
+
+── WickPaiPocSignal ────────────────────────────────────────────────
+
+bool inPos = TradingManager?.Position?.Volume != 0;
+string pos = !inPos ? "Flat"
+    : TradingManager.Position.Volume > 0 ? "LONG aktiv" : "SHORT aktiv";
+string info = $"Short:{(ShortAktiv?"AN":"AUS")} Long:{(LongAktiv?"AN":"AUS")}";
+string sig  = string.IsNullOrEmpty(_letzterTyp) ? ""
+    : $"{_letzterTyp} SL:{_letzterSl:F2} TP:{_letzterTp:F2}";
+
+PaiMeiStatusWriter.Schreibe("wickpaipoc.txt",
+    AutoTradingEnabled, pos, _winCount, _lossCount, info, sig);
+
+
+── IsolatedPocMtf ──────────────────────────────────────────────────
+
+bool inPos = TradingManager?.Position?.Volume != 0;
+string pos = !inPos ? "Flat"
+    : TradingManager.Position.Volume > 0 ? "LONG aktiv" : "SHORT aktiv";
+
+int cntM5=0, cntM15=0, cntM30=0, cntH1=0;
+foreach (var l in _levels)
+{
+    if (!l.IsActive) continue;
+    if (l.TfLabel=="M5")  cntM5++;
+    if (l.TfLabel=="M15") cntM15++;
+    if (l.TfLabel=="M30") cntM30++;
+    if (l.TfLabel=="H1")  cntH1++;
+}
+string info = $"M5:{cntM5} M15:{cntM15} M30:{cntM30} H1:{cntH1}";
+
+PaiMeiStatusWriter.Schreibe("isolatedpoc.txt",
+    AutoTradingEnabled, pos, _winCount, _lossCount, info, "");
+
+
+── PaiWyckoff ──────────────────────────────────────────────────────
+
+bool inPos = TradingManager?.Position?.Volume != 0;
+string pos = !inPos ? "Flat"
+    : TradingManager.Position.Volume > 0 ? "LONG aktiv" : "SHORT aktiv";
+string info = $"Spring:{(SpringAktiv?"AN":"AUS")} BC:{(BcAktiv?"AN":"AUS")}";
+string sig  = string.IsNullOrEmpty(_letzterTyp) ? ""
+    : $"{_letzterTyp} SL:{_letzterSl:F2} TP:{_letzterTp:F2}";
+
+PaiMeiStatusWriter.Schreibe("paiwyckoff.txt",
+    AutoTradingEnabled, pos, _winCount, _lossCount, info, sig);
+
+
+── CrisLvnSignal ───────────────────────────────────────────────────
+
+bool inPos = TradingManager?.Position?.Volume != 0;
+string pos = !inPos ? "Flat"
+    : TradingManager.Position.Volume > 0 ? "LONG aktiv" : "SHORT aktiv";
+string info = $"LVN:{lvns.Count} Tol:{LvnToleranzTicks}T";
+string sig  = string.IsNullOrEmpty(_letzterTyp) ? ""
+    : $"{_letzterTyp} SL:{_letzterSl:F2} TP:{_letzterTp:F2}";
+
+PaiMeiStatusWriter.Schreibe("crislvnsignal.txt",
+    AutoTradingEnabled, pos, _winCount, _lossCount, info, sig);
+
+
+SCHRITT 3: PaiMeiDashboard kompilieren
+──────────────────────────────────────
+Projektordner: F:\Documents\ATASIndicator\PaiMeiDashboard\
+Dateien:       PaiMeiDashboard.cs
+               PaiMeiStatusWriter.cs
+               PaiMeiDashboard.csproj
+
+build_PaiMeiDashboard.bat als Administrator ausführen.
+Der Status-Ordner C:\Temp\PaiMei\ wird automatisch angelegt.
+
+
+SCHRITT 4: In ATAS laden
+────────────────────────
+PaiMeiDashboard als Indikator auf den Chart legen.
+Die 4 Slots erscheinen am unteren Chartrand.
+Slots ohne aktiven Indikator zeigen "OFFLINE".
+

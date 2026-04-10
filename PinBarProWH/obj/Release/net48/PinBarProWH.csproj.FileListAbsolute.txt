@@ -1,0 +1,5 @@
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\net48\PinBarProWH.csproj.AssemblyReference.cache
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\net48\PinBarProWH.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\net48\PinBarProWH.AssemblyInfoInputs.cache
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\net48\PinBarProWH.AssemblyInfo.cs
+F:\Documents\AtasIndicator\PinBarProWH\obj\Release\net48\PinBarProWH.csproj.CoreCompileInputs.cache

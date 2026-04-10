@@ -1,0 +1,296 @@
+// ============================================================
+//  PrevCandleLevels — ATAS Indikator
+//  Zeigt Levels der letzten N Kerzen als horizontale Rays.
+//
+//  Gruppe A: High / Mid(HL) / Low    — Wick-basiert
+//  Gruppe B: Open / Mid(OC) / Close  — Body-basiert
+//
+//  Version : 3.0  —  Multi-Candle (letzte N Kerzen)
+//  Autor   : PaiMei / Claude
+// ============================================================
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Drawing;
+using ATAS.Indicators;
+using OFT.Rendering.Context;
+using OFT.Rendering.Settings;
+using OFT.Rendering.Tools;
+
+namespace ATAS.Indicators.Custom
+{
+    [DisplayName("Prev Candle Levels")]
+    [Description("High/Mid/Low und Open/Mid(Body)/Close der letzten N Kerzen als Rays")]
+    [Category("PaiMei")]
+    public class PrevCandleLevels : Indicator
+    {
+        // ════════════════════════════════════════════════════
+        //  GRUPPE A — Wick  (High / MidHL / Low)
+        // ════════════════════════════════════════════════════
+
+        private bool _showHigh  = true;
+        private bool _showMidHL = true;
+        private bool _showLow   = true;
+
+        [Display(Name = "High anzeigen",          GroupName = "1a. Wick-Levels (High/Mid/Low)", Order = 1)]
+        public bool ShowHigh  { get => _showHigh;  set { _showHigh  = value; RedrawChart(); } }
+
+        [Display(Name = "Mid (High/Low) anzeigen",GroupName = "1a. Wick-Levels (High/Mid/Low)", Order = 2)]
+        public bool ShowMidHL { get => _showMidHL; set { _showMidHL = value; RedrawChart(); } }
+
+        [Display(Name = "Low anzeigen",           GroupName = "1a. Wick-Levels (High/Mid/Low)", Order = 3)]
+        public bool ShowLow   { get => _showLow;   set { _showLow   = value; RedrawChart(); } }
+
+        private Color _highColor  = Color.FromArgb(220,  80, 200,  80);
+        private Color _midHLColor = Color.FromArgb(220, 220, 180,  40);
+        private Color _lowColor   = Color.FromArgb(220, 220,  60,  60);
+
+        [Display(Name = "High Farbe",      GroupName = "2a. Farben Wick", Order = 1)]
+        public Color HighColor  { get => _highColor;  set { _highColor  = value; RedrawChart(); } }
+
+        [Display(Name = "Mid (H/L) Farbe", GroupName = "2a. Farben Wick", Order = 2)]
+        public Color MidHLColor { get => _midHLColor; set { _midHLColor = value; RedrawChart(); } }
+
+        [Display(Name = "Low Farbe",       GroupName = "2a. Farben Wick", Order = 3)]
+        public Color LowColor   { get => _lowColor;   set { _lowColor   = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  GRUPPE B — Body  (Open / MidOC / Close)
+        // ════════════════════════════════════════════════════
+
+        private bool _showOpen  = false;
+        private bool _showMidOC = false;
+        private bool _showClose = false;
+
+        [Display(Name = "Open anzeigen",             GroupName = "1b. Body-Levels (Open/Mid/Close)", Order = 1)]
+        public bool ShowOpen  { get => _showOpen;  set { _showOpen  = value; RedrawChart(); } }
+
+        [Display(Name = "Mid (Open/Close) anzeigen", GroupName = "1b. Body-Levels (Open/Mid/Close)", Order = 2)]
+        public bool ShowMidOC { get => _showMidOC; set { _showMidOC = value; RedrawChart(); } }
+
+        [Display(Name = "Close anzeigen",            GroupName = "1b. Body-Levels (Open/Mid/Close)", Order = 3)]
+        public bool ShowClose { get => _showClose; set { _showClose = value; RedrawChart(); } }
+
+        private Color _openColor  = Color.FromArgb(200, 100, 180, 255);
+        private Color _midOCColor = Color.FromArgb(200, 200, 100, 255);
+        private Color _closeColor = Color.FromArgb(200, 255, 140,   0);
+
+        [Display(Name = "Open Farbe",      GroupName = "2b. Farben Body", Order = 1)]
+        public Color OpenColor  { get => _openColor;  set { _openColor  = value; RedrawChart(); } }
+
+        [Display(Name = "Mid (O/C) Farbe", GroupName = "2b. Farben Body", Order = 2)]
+        public Color MidOCColor { get => _midOCColor; set { _midOCColor = value; RedrawChart(); } }
+
+        [Display(Name = "Close Farbe",     GroupName = "2b. Farben Body", Order = 3)]
+        public Color CloseColor { get => _closeColor; set { _closeColor = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  LINIEN
+        // ════════════════════════════════════════════════════
+
+        private int _lineWidthA = 1;
+        private int _lineWidthB = 1;
+
+        [Display(Name = "Liniendicke Wick-Levels", GroupName = "3. Linien", Order = 1)]
+        [Range(1, 4)]
+        public int LineWidthA { get => _lineWidthA; set { _lineWidthA = value; RedrawChart(); } }
+
+        [Display(Name = "Liniendicke Body-Levels", GroupName = "3. Linien", Order = 2)]
+        [Range(1, 4)]
+        public int LineWidthB { get => _lineWidthB; set { _lineWidthB = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  LABELS
+        // ════════════════════════════════════════════════════
+
+        private bool  _showLabels     = true;
+        private bool  _labelsOnlyLast = true;
+        private float _labelSize      = 8f;
+
+        [Display(Name = "Preis-Labels anzeigen",         GroupName = "4. Labels", Order = 1)]
+        public bool ShowLabels { get => _showLabels; set { _showLabels = value; RedrawChart(); } }
+
+        [Display(Name = "Labels nur bei letzter Kerze",  GroupName = "4. Labels", Order = 2)]
+        public bool LabelsOnlyLast { get => _labelsOnlyLast; set { _labelsOnlyLast = value; RedrawChart(); } }
+
+        [Display(Name = "Schriftgröße",                  GroupName = "4. Labels", Order = 3)]
+        [Range(6f, 16f)]
+        public float LabelSize { get => _labelSize; set { _labelSize = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  MULTI-CANDLE
+        // ════════════════════════════════════════════════════
+
+        private int  _candleCount     = 1;
+        private bool _fadeOldCandles  = true;
+
+        [Display(Name = "Anzahl Kerzen (letzte N)",     GroupName = "5. Multi-Candle", Order = 1)]
+        [Range(1, 20)]
+        public int CandleCount { get => _candleCount; set { _candleCount = Math.Max(1, value); RedrawChart(); } }
+
+        [Display(Name = "Ältere Kerzen transparenter",  GroupName = "5. Multi-Candle", Order = 2)]
+        public bool FadeOldCandles { get => _fadeOldCandles; set { _fadeOldCandles = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  SONSTIGES
+        // ════════════════════════════════════════════════════
+
+        private int  _rayExtension   = 3;
+        private bool _drawAbovePrice = false;
+
+        [Display(Name = "Verlängerung (Bars)",       GroupName = "6. Sonstiges", Order = 1)]
+        [Range(0, 50)]
+        public int RayExtension { get => _rayExtension; set { _rayExtension = value; RedrawChart(); } }
+
+        [Display(Name = "Über Preis-Chart zeichnen", GroupName = "6. Sonstiges", Order = 2)]
+        public bool DrawAbovePrice { get => _drawAbovePrice; set { _drawAbovePrice = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  INTERNER TYP
+        // ════════════════════════════════════════════════════
+
+        private class CandleSnapshot
+        {
+            public int     Bar;
+            public decimal High, MidHL, Low;
+            public decimal Open, MidOC, Close;
+        }
+
+        // ════════════════════════════════════════════════════
+        //  STATE
+        // ════════════════════════════════════════════════════
+
+        private readonly List<CandleSnapshot> _snapshots = new List<CandleSnapshot>();
+
+        // ════════════════════════════════════════════════════
+        //  CONSTRUCTOR
+        // ════════════════════════════════════════════════════
+
+        public PrevCandleLevels() : base(true)
+        {
+            EnableCustomDrawing = true;
+            SubscribeToDrawingEvents(DrawingLayouts.Historical);
+
+            DataSeries[0] = new ValueDataSeries("_dummy") { ShowZeroValue = false, IsHidden = true };
+        }
+
+        // ════════════════════════════════════════════════════
+        //  OnCalculate
+        // ════════════════════════════════════════════════════
+
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            if (bar == 0) { _snapshots.Clear(); return; }
+
+            // Snapshots nur am letzten/aktuellen Bar neu aufbauen
+            if (bar == CurrentBar - 1 || bar == CurrentBar)
+            {
+                _snapshots.Clear();
+
+                // i=1 → vorletzte, i=2 → vorvorletzte, usw.
+                for (int i = 1; i <= _candleCount && (bar - i) >= 0; i++)
+                {
+                    var c = GetCandle(bar - i);
+                    _snapshots.Add(new CandleSnapshot
+                    {
+                        Bar    = bar - i,
+                        High   = c.High,
+                        Low    = c.Low,
+                        MidHL  = c.Low + (c.High - c.Low) / 2m,
+                        Open   = c.Open,
+                        Close  = c.Close,
+                        MidOC  = Math.Min(c.Open, c.Close)
+                               + Math.Abs(c.Open - c.Close) / 2m,
+                    });
+                }
+            }
+        }
+
+        // ════════════════════════════════════════════════════
+        //  OnRender
+        // ════════════════════════════════════════════════════
+
+        protected override void OnRender(RenderContext context, DrawingLayouts layout)
+        {
+            if (ChartInfo is null || _snapshots.Count == 0) return;
+
+            var   region = ChartInfo.Region;
+            var   font   = _showLabels ? new RenderFont("Arial", _labelSize) : null;
+            int   total  = _snapshots.Count;
+
+            for (int idx = 0; idx < total; idx++)
+            {
+                var snap     = _snapshots[idx];
+                bool isLast  = (idx == 0);   // Index 0 = jüngste (vorherige) Kerze
+
+                // Fade-Faktor: jüngste = 1.0, älteste = 0.3
+                float fade = 1f;
+                if (_fadeOldCandles && total > 1)
+                    fade = 1f - (idx / (float)(total - 1)) * 0.7f;
+
+                int xStart = ChartInfo.GetXByBar(snap.Bar);
+                int xEnd   = ChartInfo.GetXByBar(CurrentBar + _rayExtension);
+
+                if (xEnd < region.Left || xStart > region.Right) continue;
+                xStart = Math.Max(xStart, region.Left);
+                xEnd   = Math.Min(xEnd,   region.Right);
+
+                // Labels nur bei jüngster Kerze (oder wenn LabelsOnlyLast=false)
+                var   drawFont  = (font != null && (!_labelsOnlyLast || isLast)) ? font : null;
+
+                // ── Wick-Levels ───────────────────────────────────────────
+                if (_showHigh)
+                    DrawRay(context, region, xStart, xEnd, snap.High,  _highColor,  "H",  drawFont, _lineWidthA, fade);
+                if (_showMidHL)
+                    DrawRay(context, region, xStart, xEnd, snap.MidHL, _midHLColor, "M",  drawFont, _lineWidthA, fade);
+                if (_showLow)
+                    DrawRay(context, region, xStart, xEnd, snap.Low,   _lowColor,   "L",  drawFont, _lineWidthA, fade);
+
+                // ── Body-Levels ───────────────────────────────────────────
+                if (_showOpen)
+                    DrawRay(context, region, xStart, xEnd, snap.Open,  _openColor,  "O",  drawFont, _lineWidthB, fade);
+                if (_showMidOC)
+                    DrawRay(context, region, xStart, xEnd, snap.MidOC, _midOCColor, "MB", drawFont, _lineWidthB, fade);
+                if (_showClose)
+                    DrawRay(context, region, xStart, xEnd, snap.Close, _closeColor, "C",  drawFont, _lineWidthB, fade);
+            }
+        }
+
+        // ════════════════════════════════════════════════════
+        //  DrawRay
+        // ════════════════════════════════════════════════════
+
+        private void DrawRay(RenderContext context, Rectangle region,
+                             int xStart, int xEnd,
+                             decimal price, Color col,
+                             string tag, RenderFont font,
+                             int lineWidth, float fade)
+        {
+            int y = ChartInfo.GetYByPrice(price, false);
+            if (y < region.Top || y > region.Bottom) return;
+
+            // Farbe mit Fade-Alpha
+            int   alpha   = Math.Max(30, (int)(col.A * fade));
+            Color fadedCol = Color.FromArgb(alpha, col.R, col.G, col.B);
+
+            context.DrawLine(new RenderPen(fadedCol, lineWidth), xStart, y, xEnd, y);
+
+            if (font != null)
+            {
+                string label = $"{tag}  {price:F2}";
+                var    sz    = context.MeasureString(label, font);
+                int    lx    = xEnd + 4;
+                int    ly    = y - (int)(sz.Height / 2);
+
+                if (lx + (int)sz.Width > region.Right)
+                    lx = xStart - (int)sz.Width - 4;
+
+                context.DrawString(label, font,
+                    Color.FromArgb(Math.Max(30, (int)(210 * fade)), col.R, col.G, col.B),
+                    lx, ly);
+            }
+        }
+    }
+}

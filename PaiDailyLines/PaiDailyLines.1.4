@@ -1,0 +1,502 @@
+// ============================================================
+// PaiDailyLines.cs
+// © Copyright Created by PAIMEI 2026 | Pai Daily Lines v1.3
+// ============================================================
+// Voraussetzung: Chart-Zeit = CET/CEST
+// RTH-Zeiten sind konfigurierbar (Winter vs. Sommer):
+//   Winter (CET):  RTH Open 15:30, Close 22:15, OR Ende 16:00
+//   Sommer (EDT):  RTH Open 14:30, Close 21:15, OR Ende 15:00
+// ============================================================
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Media;
+using ATAS.Indicators;
+using OFT.Rendering.Context;
+using OFT.Rendering.Tools;
+
+namespace ATAS.Indicators
+{
+    [DisplayName("Pai Daily Lines")]
+    [Category("PaiMei")]
+    [Description("© Copyright Created by PAIMEI 2026 | Pai Daily Lines v1.3")]
+    public class PaiDailyLines : Indicator
+    {
+        // ── General ─────────────────────────────────────────────────────────────────
+
+        [Display(Name = "Days to Show", GroupName = "General", Order = 1)]
+        [Range(1, 30)]
+        public int DaysToShow { get; set; } = 5;
+
+        [Display(Name = "Label Font Size", GroupName = "General", Order = 2)]
+        [Range(6, 20)]
+        public int LabelFontSize { get; set; } = 9;
+
+        [Display(Name = "Line Width", GroupName = "General", Order = 3)]
+        [Range(1, 5)]
+        public int LineWidth { get; set; } = 1;
+
+        [Display(Name = "Label Right Offset (px)", GroupName = "General", Order = 4)]
+        [Range(0, 100)]
+        public int LabelRightOffset { get; set; } = 5;
+
+        // ── RTH Time Config ─────────────────────────────────────────────────────────
+        // Winter (CET):  Open 15, 30 | Close 22, 15 | OR End 16, 0
+        // Sommer (EDT):  Open 14, 30 | Close 21, 15 | OR End 15, 0
+
+        [Display(Name = "RTH Open Hour (CET)",        GroupName = "RTH Time Config", Order = 5)]
+        [Range(0, 23)]
+        public int RthOpenHour { get; set; } = 14;
+
+        [Display(Name = "RTH Open Minute",            GroupName = "RTH Time Config", Order = 6)]
+        [Range(0, 59)]
+        public int RthOpenMinute { get; set; } = 30;
+
+        [Display(Name = "RTH Close Hour (CET)",       GroupName = "RTH Time Config", Order = 7)]
+        [Range(0, 23)]
+        public int RthCloseHour { get; set; } = 21;
+
+        [Display(Name = "RTH Close Minute",           GroupName = "RTH Time Config", Order = 8)]
+        [Range(0, 59)]
+        public int RthCloseMinute { get; set; } = 15;
+
+        [Display(Name = "RTH OR End Hour (CET)",      GroupName = "RTH Time Config", Order = 9)]
+        [Range(0, 23)]
+        public int RthOrEndHour { get; set; } = 15;
+
+        [Display(Name = "RTH OR End Minute",          GroupName = "RTH Time Config", Order = 10)]
+        [Range(0, 59)]
+        public int RthOrEndMinute { get; set; } = 0;
+
+        // ── Pre-Session 07:30-07:59 ─────────────────────────────────────────────────
+
+        [Display(Name = "Color",                 GroupName = "Pre-Session 07:30-07:59", Order = 20)]
+        public System.Windows.Media.Color PreColor { get; set; } = System.Windows.Media.Colors.DodgerBlue;
+
+        [Display(Name = "Show 07:30 Open",       GroupName = "Pre-Session 07:30-07:59", Order = 21)]
+        public bool ShowPreOpen { get; set; } = true;
+
+        [Display(Name = "Show 07:30-07:59 High", GroupName = "Pre-Session 07:30-07:59", Order = 22)]
+        public bool ShowPreHigh { get; set; } = true;
+
+        [Display(Name = "Show 07:30-07:59 Low",  GroupName = "Pre-Session 07:30-07:59", Order = 23)]
+        public bool ShowPreLow { get; set; } = true;
+
+        // ── Session 08:00-08:59 ─────────────────────────────────────────────────────
+
+        [Display(Name = "Color",                 GroupName = "Session 08:00-08:59", Order = 30)]
+        public System.Windows.Media.Color S08Color { get; set; } = System.Windows.Media.Colors.Orange;
+
+        [Display(Name = "Show 08:00 Open",       GroupName = "Session 08:00-08:59", Order = 31)]
+        public bool ShowS08Open { get; set; } = true;
+
+        [Display(Name = "Show 08:59 Close",      GroupName = "Session 08:00-08:59", Order = 32)]
+        public bool ShowS08Close { get; set; } = true;
+
+        [Display(Name = "Show 08:00-08:59 High", GroupName = "Session 08:00-08:59", Order = 33)]
+        public bool ShowS08High { get; set; } = true;
+
+        [Display(Name = "Show 08:00-08:59 Low",  GroupName = "Session 08:00-08:59", Order = 34)]
+        public bool ShowS08Low { get; set; } = true;
+
+        // ── Frankfurt 09:00-15:29 ───────────────────────────────────────────────────
+
+        [Display(Name = "Color",                 GroupName = "Frankfurt 09:00-15:29", Order = 40)]
+        public System.Windows.Media.Color MainColor { get; set; } = System.Windows.Media.Colors.LimeGreen;
+
+        [Display(Name = "Show 09:00 Open",       GroupName = "Frankfurt 09:00-15:29", Order = 41)]
+        public bool ShowMainOpen { get; set; } = true;
+
+        [Display(Name = "Show 15:29 Close",      GroupName = "Frankfurt 09:00-15:29", Order = 42)]
+        public bool ShowMainClose { get; set; } = true;
+
+        [Display(Name = "Show 09:00-15:29 High", GroupName = "Frankfurt 09:00-15:29", Order = 43)]
+        public bool ShowMainHigh { get; set; } = true;
+
+        [Display(Name = "Show 09:00-15:29 Low",  GroupName = "Frankfurt 09:00-15:29", Order = 44)]
+        public bool ShowMainLow { get; set; } = true;
+
+        // ── Frankfurt Opening Range 09:00-10:00 ─────────────────────────────────────
+
+        [Display(Name = "Color",                 GroupName = "Frankfurt Opening Range 09:00-10:00", Order = 50)]
+        public System.Windows.Media.Color ForColor { get; set; } = System.Windows.Media.Colors.Gold;
+
+        [Display(Name = "Show 09:00-10:00 High", GroupName = "Frankfurt Opening Range 09:00-10:00", Order = 51)]
+        public bool ShowForHigh { get; set; } = true;
+
+        [Display(Name = "Show 09:00-10:00 Low",  GroupName = "Frankfurt Opening Range 09:00-10:00", Order = 52)]
+        public bool ShowForLow { get; set; } = true;
+
+        // ── RTH ─────────────────────────────────────────────────────────────────────
+
+        [Display(Name = "Color",           GroupName = "RTH Session", Order = 60)]
+        public System.Windows.Media.Color RthColor { get; set; } = System.Windows.Media.Colors.DeepSkyBlue;
+
+        [Display(Name = "Show RTH Open",   GroupName = "RTH Session", Order = 61)]
+        public bool ShowRthOpen { get; set; } = true;
+
+        [Display(Name = "Show RTH Close",  GroupName = "RTH Session", Order = 62)]
+        public bool ShowRthClose { get; set; } = true;
+
+        [Display(Name = "Show RTH High",   GroupName = "RTH Session", Order = 63)]
+        public bool ShowRthHigh { get; set; } = true;
+
+        [Display(Name = "Show RTH Low",    GroupName = "RTH Session", Order = 64)]
+        public bool ShowRthLow { get; set; } = true;
+
+        // ── RTH Opening Range ────────────────────────────────────────────────────────
+
+        [Display(Name = "Color",           GroupName = "RTH Opening Range", Order = 70)]
+        public System.Windows.Media.Color RorColor { get; set; } = System.Windows.Media.Colors.Orchid;
+
+        [Display(Name = "Show OR High",    GroupName = "RTH Opening Range", Order = 71)]
+        public bool ShowRorHigh { get; set; } = true;
+
+        [Display(Name = "Show OR Low",     GroupName = "RTH Opening Range", Order = 72)]
+        public bool ShowRorLow { get; set; } = true;
+
+        // ── Frankfurt Previous Day ───────────────────────────────────────────────────
+
+        [Display(Name = "Color",           GroupName = "Frankfurt Previous Day", Order = 80)]
+        public System.Windows.Media.Color FpdColor { get; set; } = System.Windows.Media.Colors.Tomato;
+
+        [Display(Name = "Show PD High",    GroupName = "Frankfurt Previous Day", Order = 81)]
+        public bool ShowFpdHigh { get; set; } = true;
+
+        [Display(Name = "Show PD Low",     GroupName = "Frankfurt Previous Day", Order = 82)]
+        public bool ShowFpdLow { get; set; } = true;
+
+        [Display(Name = "Show PD Open",    GroupName = "Frankfurt Previous Day", Order = 83)]
+        public bool ShowFpdOpen { get; set; } = true;
+
+        [Display(Name = "Show PD Close",   GroupName = "Frankfurt Previous Day", Order = 84)]
+        public bool ShowFpdClose { get; set; } = true;
+
+        // ── RTH Previous Day ────────────────────────────────────────────────────────
+
+        [Display(Name = "Color",           GroupName = "RTH Previous Day", Order = 90)]
+        public System.Windows.Media.Color RpdColor { get; set; } = System.Windows.Media.Colors.MediumPurple;
+
+        [Display(Name = "Show PD High",    GroupName = "RTH Previous Day", Order = 91)]
+        public bool ShowRpdHigh { get; set; } = true;
+
+        [Display(Name = "Show PD Low",     GroupName = "RTH Previous Day", Order = 92)]
+        public bool ShowRpdLow { get; set; } = true;
+
+        [Display(Name = "Show PD Open",    GroupName = "RTH Previous Day", Order = 93)]
+        public bool ShowRpdOpen { get; set; } = true;
+
+        [Display(Name = "Show PD Close",   GroupName = "RTH Previous Day", Order = 94)]
+        public bool ShowRpdClose { get; set; } = true;
+
+        // ── DayLevel ────────────────────────────────────────────────────────────────
+
+        private class DayLevel
+        {
+            public DateTime Date;
+
+            // 07:30-07:59
+            public decimal PreOpen = decimal.MinValue;
+            public decimal PreHigh = decimal.MinValue;
+            public decimal PreLow  = decimal.MaxValue;
+            public int     PreBar  = -1;
+
+            // 08:00-08:59
+            public decimal S08Open  = decimal.MinValue;
+            public decimal S08Close = decimal.MinValue;
+            public decimal S08High  = decimal.MinValue;
+            public decimal S08Low   = decimal.MaxValue;
+            public int     S08Start = -1;
+            public int     S08End   = -1;
+
+            // Frankfurt 09:00-15:29
+            public decimal MainOpen      = decimal.MinValue;
+            public decimal Main1529Close = decimal.MinValue;
+            public decimal MainHigh      = decimal.MinValue;
+            public decimal MainLow       = decimal.MaxValue;
+            public int     MainStart     = -1;
+
+            // Frankfurt Opening Range 09:00-10:00
+            public decimal ForHigh  = decimal.MinValue;
+            public decimal ForLow   = decimal.MaxValue;
+            public int     ForStart = -1;
+
+            // RTH (configurable times)
+            public decimal RthOpen      = decimal.MinValue;
+            public decimal RthCloseVal  = decimal.MinValue;
+            public decimal RthHigh      = decimal.MinValue;
+            public decimal RthLow       = decimal.MaxValue;
+            public int     RthStart     = -1;
+
+            // RTH Opening Range
+            public decimal RorHigh  = decimal.MinValue;
+            public decimal RorLow   = decimal.MaxValue;
+            public int     RorStart = -1;
+        }
+
+        // ── Fields ──────────────────────────────────────────────────────────────────
+
+        private readonly Dictionary<DateTime, DayLevel> _map  = new();
+        private readonly List<DayLevel>                 _days = new();
+
+        // ── Constructor ─────────────────────────────────────────────────────────────
+
+        public PaiDailyLines()
+        {
+            EnableCustomDrawing = true;
+            SubscribeToDrawingEvents(DrawingLayouts.Final);
+            DenyToChangePanel = true;
+        }
+
+        // ── Helpers ─────────────────────────────────────────────────────────────────
+
+        private int RthOpenTotal  => RthOpenHour  * 60 + RthOpenMinute;
+        private int RthCloseTotal => RthCloseHour * 60 + RthCloseMinute;
+        private int RthOrEndTotal => RthOrEndHour * 60 + RthOrEndMinute;
+
+        private string RthOpenLabel  => $"{RthOpenHour:D2}{RthOpenMinute:D2} RTH Open";
+        private string RthCloseLabel => $"{RthCloseHour:D2}{RthCloseMinute:D2} RTH Close";
+        private string RthHighLabel  => $"{RthOpenHour:D2}{RthOpenMinute:D2}-{RthCloseHour:D2}{RthCloseMinute:D2} RTH High";
+        private string RthLowLabel   => $"{RthOpenHour:D2}{RthOpenMinute:D2}-{RthCloseHour:D2}{RthCloseMinute:D2} RTH Low";
+        private string RorHighLabel  => $"{RthOpenHour:D2}{RthOpenMinute:D2}-{RthOrEndHour:D2}{RthOrEndMinute:D2} RTH OR High";
+        private string RorLowLabel   => $"{RthOpenHour:D2}{RthOpenMinute:D2}-{RthOrEndHour:D2}{RthOrEndMinute:D2} RTH OR Low";
+
+        // ── OnCalculate ─────────────────────────────────────────────────────────────
+
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            if (bar == 0)
+            {
+                _map.Clear();
+                _days.Clear();
+            }
+
+            var c    = GetCandle(bar);
+            var date = c.Time.Date;
+            var h    = c.Time.Hour;
+            var m    = c.Time.Minute;
+            var tot  = h * 60 + m;
+
+            if (!_map.TryGetValue(date, out var d))
+            {
+                d = new DayLevel { Date = date };
+                _map[date] = d;
+                _days.Add(d);
+            }
+
+            // ── 07:30-07:59 ──────────────────────────────────────────────────────
+            if (h == 7 && m >= 30)
+            {
+                if (d.PreBar == -1) { d.PreBar = bar; d.PreOpen = c.Open; d.PreHigh = c.High; d.PreLow = c.Low; }
+                else { if (c.High > d.PreHigh) d.PreHigh = c.High; if (c.Low < d.PreLow) d.PreLow = c.Low; }
+            }
+
+            // ── 08:00-08:59 ──────────────────────────────────────────────────────
+            if (h == 8)
+            {
+                if (d.S08Start == -1) { d.S08Start = bar; d.S08Open = c.Open; d.S08High = c.High; d.S08Low = c.Low; }
+                else { if (c.High > d.S08High) d.S08High = c.High; if (c.Low < d.S08Low) d.S08Low = c.Low; }
+                d.S08End = bar; d.S08Close = c.Close;
+            }
+
+            // ── Frankfurt 09:00-15:29 ─────────────────────────────────────────────
+            bool inMain = (h >= 9 && h <= 14) || (h == 15 && m <= 29);
+            if (inMain)
+            {
+                if (d.MainStart == -1) { d.MainStart = bar; d.MainOpen = c.Open; d.MainHigh = c.High; d.MainLow = c.Low; }
+                else { if (c.High > d.MainHigh) d.MainHigh = c.High; if (c.Low < d.MainLow) d.MainLow = c.Low; }
+                if (h == 15 && m == 29) d.Main1529Close = c.Close;
+            }
+
+            // ── Frankfurt Opening Range 09:00-10:00 ───────────────────────────────
+            if (h == 9)
+            {
+                if (d.ForStart == -1) { d.ForStart = bar; d.ForHigh = c.High; d.ForLow = c.Low; }
+                else { if (c.High > d.ForHigh) d.ForHigh = c.High; if (c.Low < d.ForLow) d.ForLow = c.Low; }
+            }
+
+            // ── RTH (configurable) ────────────────────────────────────────────────
+            bool inRth = tot >= RthOpenTotal && tot <= RthCloseTotal;
+            if (inRth)
+            {
+                if (d.RthStart == -1) { d.RthStart = bar; d.RthOpen = c.Open; d.RthHigh = c.High; d.RthLow = c.Low; }
+                else { if (c.High > d.RthHigh) d.RthHigh = c.High; if (c.Low < d.RthLow) d.RthLow = c.Low; }
+                if (tot == RthCloseTotal) d.RthCloseVal = c.Close;
+            }
+
+            // ── RTH Opening Range (configurable) ──────────────────────────────────
+            bool inRor = tot >= RthOpenTotal && tot <= RthOrEndTotal;
+            if (inRor)
+            {
+                if (d.RorStart == -1) { d.RorStart = bar; d.RorHigh = c.High; d.RorLow = c.Low; }
+                else { if (c.High > d.RorHigh) d.RorHigh = c.High; if (c.Low < d.RorLow) d.RorLow = c.Low; }
+            }
+        }
+
+        // ── OnRender ────────────────────────────────────────────────────────────────
+
+        protected override void OnRender(RenderContext context, DrawingLayouts layout)
+        {
+            if (_days.Count == 0) return;
+
+            var font   = new RenderFont("Arial", LabelFontSize);
+            var xRight = ChartInfo!.Region.Right;
+            var xLeft  = ChartInfo!.Region.Left;
+
+            var count = _days.Count;
+            var skip  = Math.Max(0, count - DaysToShow);
+            var slice = _days.Skip(skip).ToList();
+
+            for (int i = 0; i < slice.Count; i++)
+            {
+                var d = slice[i];
+
+                // ── Pre 07:30 ────────────────────────────────────────────────────
+                if (d.PreBar >= 0)
+                {
+                    int x0  = ChartInfo.GetXByBar(d.PreBar);
+                    var pen = new RenderPen(ToDrawingColor(PreColor), LineWidth);
+                    if (ShowPreOpen && d.PreOpen != decimal.MinValue)
+                        DrawRay(context, font, pen, PreColor, x0, xRight, d.PreOpen, "0730 Frankfurt Open");
+                    if (ShowPreHigh && d.PreHigh != decimal.MinValue)
+                        DrawRay(context, font, pen, PreColor, x0, xRight, d.PreHigh, "0730-0759 Frankfurt High");
+                    if (ShowPreLow  && d.PreLow  != decimal.MaxValue)
+                        DrawRay(context, font, pen, PreColor, x0, xRight, d.PreLow,  "0730-0759 Frankfurt Low");
+                }
+
+                // ── 08:00-08:59 ──────────────────────────────────────────────────
+                if (d.S08Start >= 0)
+                {
+                    int xS  = ChartInfo.GetXByBar(d.S08Start);
+                    int xE  = d.S08End >= 0 ? ChartInfo.GetXByBar(d.S08End) : xRight;
+                    var pen = new RenderPen(ToDrawingColor(S08Color), LineWidth);
+                    if (ShowS08Open  && d.S08Open  != decimal.MinValue)
+                        DrawRay(context, font, pen, S08Color, xS, xRight, d.S08Open,  "0800 Frankfurt Open");
+                    if (ShowS08Close && d.S08Close != decimal.MinValue)
+                        DrawRay(context, font, pen, S08Color, xE, xRight, d.S08Close, "0859 Frankfurt Close");
+                    if (ShowS08High  && d.S08High  != decimal.MinValue)
+                        DrawRay(context, font, pen, S08Color, xS, xRight, d.S08High,  "0800-0859 Frankfurt High");
+                    if (ShowS08Low   && d.S08Low   != decimal.MaxValue)
+                        DrawRay(context, font, pen, S08Color, xS, xRight, d.S08Low,   "0800-0859 Frankfurt Low");
+                }
+
+                // ── Frankfurt 09:00-15:29 ─────────────────────────────────────────
+                if (d.MainStart >= 0)
+                {
+                    int xS  = ChartInfo.GetXByBar(d.MainStart);
+                    var pen = new RenderPen(ToDrawingColor(MainColor), LineWidth);
+                    if (ShowMainOpen  && d.MainOpen      != decimal.MinValue)
+                        DrawRay(context, font, pen, MainColor, xS, xRight, d.MainOpen,      "0900 Frankfurt Open");
+                    if (ShowMainClose && d.Main1529Close != decimal.MinValue)
+                        DrawRay(context, font, pen, MainColor, xS, xRight, d.Main1529Close, "1529 Frankfurt Close");
+                    if (ShowMainHigh  && d.MainHigh      != decimal.MinValue)
+                        DrawRay(context, font, pen, MainColor, xS, xRight, d.MainHigh,      "0900-1529 Frankfurt High");
+                    if (ShowMainLow   && d.MainLow       != decimal.MaxValue)
+                        DrawRay(context, font, pen, MainColor, xS, xRight, d.MainLow,       "0900-1529 Frankfurt Low");
+                }
+
+                // ── Frankfurt Opening Range ───────────────────────────────────────
+                if (d.ForStart >= 0)
+                {
+                    int xS  = ChartInfo.GetXByBar(d.ForStart);
+                    var pen = new RenderPen(ToDrawingColor(ForColor), LineWidth);
+                    if (ShowForHigh && d.ForHigh != decimal.MinValue)
+                        DrawRay(context, font, pen, ForColor, xS, xRight, d.ForHigh, "0900-1000 Frankfurt OR High");
+                    if (ShowForLow  && d.ForLow  != decimal.MaxValue)
+                        DrawRay(context, font, pen, ForColor, xS, xRight, d.ForLow,  "0900-1000 Frankfurt OR Low");
+                }
+
+                // ── RTH ──────────────────────────────────────────────────────────
+                if (d.RthStart >= 0)
+                {
+                    int xS  = ChartInfo.GetXByBar(d.RthStart);
+                    var pen = new RenderPen(ToDrawingColor(RthColor), LineWidth);
+                    if (ShowRthOpen  && d.RthOpen     != decimal.MinValue)
+                        DrawRay(context, font, pen, RthColor, xS, xRight, d.RthOpen,     RthOpenLabel);
+                    if (ShowRthClose && d.RthCloseVal != decimal.MinValue)
+                        DrawRay(context, font, pen, RthColor, xS, xRight, d.RthCloseVal, RthCloseLabel);
+                    if (ShowRthHigh  && d.RthHigh     != decimal.MinValue)
+                        DrawRay(context, font, pen, RthColor, xS, xRight, d.RthHigh,     RthHighLabel);
+                    if (ShowRthLow   && d.RthLow      != decimal.MaxValue)
+                        DrawRay(context, font, pen, RthColor, xS, xRight, d.RthLow,      RthLowLabel);
+                }
+
+                // ── RTH Opening Range ─────────────────────────────────────────────
+                if (d.RorStart >= 0)
+                {
+                    int xS  = ChartInfo.GetXByBar(d.RorStart);
+                    var pen = new RenderPen(ToDrawingColor(RorColor), LineWidth);
+                    if (ShowRorHigh && d.RorHigh != decimal.MinValue)
+                        DrawRay(context, font, pen, RorColor, xS, xRight, d.RorHigh, RorHighLabel);
+                    if (ShowRorLow  && d.RorLow  != decimal.MaxValue)
+                        DrawRay(context, font, pen, RorColor, xS, xRight, d.RorLow,  RorLowLabel);
+                }
+
+                // ── Previous Day Frankfurt ────────────────────────────────────────
+                int prevIdx = skip + i - 1;
+                if (prevIdx >= 0 && prevIdx < _days.Count)
+                {
+                    var pd   = _days[prevIdx];
+                    int xPd  = d.MainStart >= 0 ? ChartInfo.GetXByBar(d.MainStart) : xLeft;
+                    var penF = new RenderPen(ToDrawingColor(FpdColor), LineWidth);
+
+                    if (ShowFpdOpen  && pd.MainOpen      != decimal.MinValue)
+                        DrawRay(context, font, penF, FpdColor, xPd, xRight, pd.MainOpen,      "Frankfurt PD Open");
+                    if (ShowFpdClose && pd.Main1529Close != decimal.MinValue)
+                        DrawRay(context, font, penF, FpdColor, xPd, xRight, pd.Main1529Close, "Frankfurt PD Close");
+                    if (ShowFpdHigh  && pd.MainHigh      != decimal.MinValue)
+                        DrawRay(context, font, penF, FpdColor, xPd, xRight, pd.MainHigh,      "Frankfurt PD High");
+                    if (ShowFpdLow   && pd.MainLow       != decimal.MaxValue)
+                        DrawRay(context, font, penF, FpdColor, xPd, xRight, pd.MainLow,       "Frankfurt PD Low");
+
+                    // ── Previous Day RTH ──────────────────────────────────────────
+                    int xRd  = d.RthStart >= 0 ? ChartInfo.GetXByBar(d.RthStart) : xPd;
+                    var penR = new RenderPen(ToDrawingColor(RpdColor), LineWidth);
+
+                    if (ShowRpdOpen  && pd.RthOpen     != decimal.MinValue)
+                        DrawRay(context, font, penR, RpdColor, xRd, xRight, pd.RthOpen,     "RTH PD Open");
+                    if (ShowRpdClose && pd.RthCloseVal != decimal.MinValue)
+                        DrawRay(context, font, penR, RpdColor, xRd, xRight, pd.RthCloseVal, "RTH PD Close");
+                    if (ShowRpdHigh  && pd.RthHigh     != decimal.MinValue)
+                        DrawRay(context, font, penR, RpdColor, xRd, xRight, pd.RthHigh,     "RTH PD High");
+                    if (ShowRpdLow   && pd.RthLow      != decimal.MaxValue)
+                        DrawRay(context, font, penR, RpdColor, xRd, xRight, pd.RthLow,      "RTH PD Low");
+                }
+            }
+        }
+
+        // ── DrawRay Helper ──────────────────────────────────────────────────────────
+
+        private void DrawRay(
+            RenderContext context,
+            RenderFont font,
+            RenderPen pen,
+            System.Windows.Media.Color color,
+            int xFrom, int xTo,
+            decimal price,
+            string label)
+        {
+            var y        = ChartInfo!.GetYByPrice(price, false);
+            var xClipped = Math.Max(xFrom, ChartInfo!.Region.Left);
+
+            context.DrawLine(pen, xClipped, y, xTo, y);
+
+            var sz = context.MeasureString(label, font);
+            var lx = xTo - (int)sz.Width - LabelRightOffset;
+            var ly = y - (int)sz.Height - 1;
+
+            var bgRect = new System.Drawing.Rectangle(lx - 2, ly - 1, (int)sz.Width + 4, (int)sz.Height + 2);
+            context.FillRectangle(System.Drawing.Color.FromArgb(170, 10, 10, 10), bgRect);
+            context.DrawString(label, font, ToDrawingColor(color), lx, ly);
+        }
+
+        // ── Color Helper ────────────────────────────────────────────────────────────
+
+        private static System.Drawing.Color ToDrawingColor(System.Windows.Media.Color c)
+            => System.Drawing.Color.FromArgb(c.A, c.R, c.G, c.B);
+    }
+}

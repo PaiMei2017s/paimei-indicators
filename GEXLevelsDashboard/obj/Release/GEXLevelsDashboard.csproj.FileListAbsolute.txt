@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\GEXLevelsDashboard\bin\Release\GEXLevelsDashboard.deps.json
+F:\Documents\ATASIndicator\GEXLevelsDashboard\bin\Release\GEXLevelsDashboard.dll
+F:\Documents\ATASIndicator\GEXLevelsDashboard\bin\Release\GEXLevelsDashboard.pdb
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.AssemblyInfo.cs
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.dll
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\refint\GEXLevelsDashboard.dll
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\GEXLevelsDashboard.pdb
+F:\Documents\ATASIndicator\GEXLevelsDashboard\obj\Release\ref\GEXLevelsDashboard.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\GEXLevelsDashboard.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\GEXLevelsDashboard.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\GEXLevelsDashboard.pdb

@@ -1,0 +1,339 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// GEX Levels Dashboard – NQ/NDX/QQQ Gamma Exposure
+// Portiert von Pine Script v7.0
+// Wöchentliche Daten: WEEKLY_DATA String aktualisieren
+// © PaiMei – 2026 – v1.0
+// ═══════════════════════════════════════════════════════════════════════════
+
+namespace ATAS.Indicators.Technical
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.ComponentModel.DataAnnotations;
+    using System.Drawing;
+    using System.Drawing.Drawing2D;
+    using ATAS.Indicators;
+    using OFT.Rendering.Context;
+    using OFT.Rendering.Tools;
+    using Color = System.Drawing.Color;
+
+    [DisplayName("GEX Levels Dashboard – PaiMei")]
+    public class GEXLevelsDashboard : Indicator
+    {
+        private const string sVersion = "1.0";
+
+        // ════════════════════════════════════════════════════════════════════
+        // WEEKLY DATA – jede Woche diesen String aktualisieren
+        // ════════════════════════════════════════════════════════════════════
+        private string _weeklyData =
+            "L:24598,ZG,ZERO GAMMA,Zero Gamma~Key pivot where dealer gamma flips~Price magnet,0;" +
+            "24917,MP,MAX PAIN,Max Pain~Strike with maximum option pain~Expiry target,0;" +
+            "24601,EH,EM HIGH,Expected Move HIGH~1-sigma upper boundary~Statistical resistance,0;" +
+            "24195,EL,EM LOW,Expected Move LOW~1-sigma lower boundary~Statistical support,0;" +
+            "24700,VH,VOL HIGH,Vol Band HIGH~Volatility-based resistance~ZG + 25% EM,0;" +
+            "24497,VL,VOL LOW,Vol Band LOW~Volatility-based support~ZG - 25% EM,0;" +
+            "24717,CW,Call Wall,Strike: 24717~From Spot: +1.32%~Tot GEX: 232.11M,232.1;" +
+            "25017,CW,Call Wall,Strike: 25017~From Spot: +2.55%~Tot GEX: 70.58M,70.6;" +
+            "24517,PW,Put Wall,Strike: 24517~From Spot: +0.50%~Tot GEX: -26.62M,26.6;" +
+            "24417,PW,Put Wall,Strike: 24417~From Spot: +0.09%~Tot GEX: -27.95M,28.0;" +
+            "24017,PW,Put Wall,Strike: 24017~From Spot: -1.55%~Tot GEX: -117.19M,117.2;" +
+            "24117,PW,Put Wall,Strike: 24117~From Spot: -1.14%~Tot GEX: -111.88M,111.9;" +
+            "24805,PDH,PDH,Prior Day High~Previous session high~Key resistance,0;" +
+            "24334,PDL,PDL,Prior Day Low~Previous session low~Key support,0;" +
+            "25250,PWH,PWH,Prior Week High~Previous week high~Major resistance,0;" +
+            "24352,PWL,PWL,Prior Week Low~Previous week low~Major support,0";
+
+        // ── Parameter ─────────────────────────────────────────────────────
+        private bool   _showGexLevels       = true;
+        private bool   _showSystemLevels    = true;
+        private bool   _showStructureLevels = true;
+        private int    _maxLevels           = 10;
+        private bool   _showOnlyNear        = false;
+        private double _nearPct             = 3.0;
+        private bool   _enableThreshold     = false;
+        private double _gexThreshold        = 50.0;
+        private int    _lineLeftExt         = 50;
+        private int    _fontSize            = 9;
+        private int    _lineWidth           = 1;
+
+        // ── Farben ────────────────────────────────────────────────────────
+        private Color _colorCallWall    = Color.FromArgb(239, 68, 68);   // Red
+        private Color _colorPutWall     = Color.FromArgb(34, 197, 94);   // Green
+        private Color _colorZeroGamma   = Color.FromArgb(156, 163, 175); // Gray
+        private Color _colorMaxPain     = Color.FromArgb(239, 68, 68);   // Red
+        private Color _colorEM          = Color.FromArgb(59, 130, 246);  // Blue
+        private Color _colorVolBand     = Color.FromArgb(156, 163, 175); // Gray
+        private Color _colorStructure   = Color.FromArgb(156, 163, 175); // Gray
+
+        // ── Interne Daten ─────────────────────────────────────────────────
+        private struct GexLevel
+        {
+            public double Price;
+            public string Type;
+            public string Label;
+            public string Tooltip;
+            public double Magnitude;
+        }
+
+        private List<GexLevel> _levels = new List<GexLevel>();
+        private bool _parsed = false;
+
+        // ════════════════════════════════════════════════════════════════════
+        // SETTINGS
+        // ════════════════════════════════════════════════════════════════════
+
+        [Display(GroupName = "Daten", Name = "Weekly Data String")]
+        public string WeeklyData
+        {
+            get => _weeklyData;
+            set { _weeklyData = value; _parsed = false; RecalculateValues(); }
+        }
+
+        [Display(GroupName = "Level Anzeige", Name = "GEX Levels (Call/Put Walls)")]
+        public bool ShowGexLevels { get => _showGexLevels; set { _showGexLevels = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "System Levels (ZG, MaxPain, EM)")]
+        public bool ShowSystemLevels { get => _showSystemLevels; set { _showSystemLevels = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "Structure Levels (PDH/PDL/PWH/PWL)")]
+        public bool ShowStructureLevels { get => _showStructureLevels; set { _showStructureLevels = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "Max GEX Levels")]
+        public int MaxLevels { get => _maxLevels; set { _maxLevels = Math.Max(1, value); RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "Nur nahe Levels anzeigen")]
+        public bool ShowOnlyNear { get => _showOnlyNear; set { _showOnlyNear = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "Radius (%)")]
+        public double NearPct { get => _nearPct; set { _nearPct = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "GEX Threshold Filter aktiv")]
+        public bool EnableThreshold { get => _enableThreshold; set { _enableThreshold = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Level Anzeige", Name = "Min GEX Magnitude (M)")]
+        public double GexThreshold { get => _gexThreshold; set { _gexThreshold = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Style", Name = "Linien Breite")]
+        public int LineWidth { get => _lineWidth; set { _lineWidth = Math.Max(1, value); RecalculateValues(); } }
+
+        [Display(GroupName = "Style", Name = "Label Font Größe")]
+        public int FontSize { get => _fontSize; set { _fontSize = Math.Max(6, value); RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Call Wall Farbe")]
+        public Color ColorCallWall { get => _colorCallWall; set { _colorCallWall = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Put Wall Farbe")]
+        public Color ColorPutWall { get => _colorPutWall; set { _colorPutWall = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Zero Gamma Farbe")]
+        public Color ColorZeroGamma { get => _colorZeroGamma; set { _colorZeroGamma = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Max Pain Farbe")]
+        public Color ColorMaxPain { get => _colorMaxPain; set { _colorMaxPain = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Expected Move Farbe")]
+        public Color ColorEM { get => _colorEM; set { _colorEM = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Vol Band Farbe")]
+        public Color ColorVolBand { get => _colorVolBand; set { _colorVolBand = value; RecalculateValues(); } }
+
+        [Display(GroupName = "Farben", Name = "Structure Farbe")]
+        public Color ColorStructure { get => _colorStructure; set { _colorStructure = value; RecalculateValues(); } }
+
+        // ════════════════════════════════════════════════════════════════════
+        // KONSTRUKTOR
+        // ════════════════════════════════════════════════════════════════════
+
+        public GEXLevelsDashboard() : base(true)
+        {
+            EnableCustomDrawing = true;
+            DenyToChangePanel   = true;
+            SubscribeToDrawingEvents(DrawingLayouts.Historical);
+        }
+
+        // ════════════════════════════════════════════════════════════════════
+        // BERECHNUNG
+        // ════════════════════════════════════════════════════════════════════
+
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            if (bar == 0 && !_parsed)
+            {
+                ParseLevels();
+                _parsed = true;
+            }
+        }
+
+        // ════════════════════════════════════════════════════════════════════
+        // PARSING
+        // ════════════════════════════════════════════════════════════════════
+
+        private void ParseLevels()
+        {
+            _levels.Clear();
+
+            try
+            {
+                string data = _weeklyData;
+
+                // L: prefix entfernen
+                if (data.Contains("|P:"))
+                    data = data.Substring(0, data.IndexOf("|P:"));
+                if (data.StartsWith("L:"))
+                    data = data.Substring(2);
+
+                string[] entries = data.Split(';');
+
+                foreach (var entry in entries)
+                {
+                    if (string.IsNullOrWhiteSpace(entry)) continue;
+
+                    string[] parts = entry.Split(',');
+                    if (parts.Length < 3) continue;
+
+                    if (!double.TryParse(parts[0].Trim(),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out double price)) continue;
+
+                    string type    = parts[1].Trim();
+                    string label   = parts[2].Trim();
+                    string tooltip = parts.Length >= 4 ? parts[3].Replace("~", " | ") : "";
+                    double mag     = 0;
+                    if (parts.Length >= 5)
+                        double.TryParse(parts[4].Trim(),
+                            System.Globalization.NumberStyles.Any,
+                            System.Globalization.CultureInfo.InvariantCulture,
+                            out mag);
+
+                    _levels.Add(new GexLevel
+                    {
+                        Price     = price,
+                        Type      = type,
+                        Label     = label,
+                        Tooltip   = tooltip,
+                        Magnitude = mag
+                    });
+                }
+            }
+            catch { }
+        }
+
+        // ════════════════════════════════════════════════════════════════════
+        // RENDERING
+        // ════════════════════════════════════════════════════════════════════
+
+        protected override void OnRender(RenderContext context, DrawingLayouts layout)
+        {
+            if (ChartInfo is null || InstrumentInfo is null) return;
+            if (_levels.Count == 0) return;
+
+            var    container  = ChartInfo.PriceChartContainer;
+            double currentPrice = (double)GetCandle(CurrentBar).Close;
+            int    xLeft      = 0;
+            int    xRight     = ChartInfo.ChartContainer.Region.Width;
+
+            int gexAbove = 0, gexBelow = 0;
+            int halfMax = (int)Math.Ceiling(_maxLevels / 2.0);
+
+            // Nächste Call/Put Wall ermitteln
+            double closestAbove = double.MaxValue;
+            double closestBelow = double.MinValue;
+            foreach (var l in _levels)
+            {
+                bool isGex = l.Type == "CW" || l.Type == "PW";
+                if (!isGex) continue;
+                if (l.Price > currentPrice && l.Price < closestAbove) closestAbove = l.Price;
+                if (l.Price <= currentPrice && l.Price > closestBelow) closestBelow = l.Price;
+            }
+
+            foreach (var level in _levels)
+            {
+                bool isGex       = level.Type == "CW" || level.Type == "PW";
+                bool isSystem    = level.Type == "ZG" || level.Type == "MP" ||
+                                   level.Type == "EH" || level.Type == "EL" ||
+                                   level.Type == "VH" || level.Type == "VL";
+                bool isStructure = level.Type == "PDH" || level.Type == "PDL" ||
+                                   level.Type == "PWH" || level.Type == "PWL";
+
+                // Filter
+                if (isGex && !_showGexLevels) continue;
+                if (isSystem && !_showSystemLevels) continue;
+                if (isStructure && !_showStructureLevels) continue;
+
+                // Threshold Filter
+                if (_enableThreshold && isGex && level.Magnitude > 0 && level.Magnitude < _gexThreshold) continue;
+
+                // Near Filter
+                if (_showOnlyNear)
+                {
+                    double pct = Math.Abs(currentPrice - level.Price) / currentPrice * 100.0;
+                    if (pct > _nearPct) continue;
+                }
+
+                // Max GEX Levels
+                bool isProtected = level.Price == closestAbove || level.Price == closestBelow;
+                bool isAbove = level.Price > currentPrice;
+
+                if (isGex && !isProtected)
+                {
+                    if (isAbove)
+                    {
+                        if (gexAbove >= halfMax) continue;
+                        gexAbove++;
+                    }
+                    else
+                    {
+                        if (gexBelow >= halfMax) continue;
+                        gexBelow++;
+                    }
+                }
+
+                // Farbe und Stil bestimmen
+                Color lineColor = _colorStructure;
+                DashStyle dash  = DashStyle.Solid;
+
+                if (level.Type == "CW")
+                {
+                    lineColor = level.Price < currentPrice ? _colorPutWall : _colorCallWall;
+                    dash      = DashStyle.Solid;
+                }
+                else if (level.Type == "PW")
+                {
+                    lineColor = level.Price > currentPrice ? _colorCallWall : _colorPutWall;
+                    dash      = DashStyle.Solid;
+                }
+                else if (level.Type == "ZG")  { lineColor = _colorZeroGamma; dash = DashStyle.Solid; }
+                else if (level.Type == "MP")  { lineColor = _colorMaxPain;   dash = DashStyle.DashDot; }
+                else if (level.Type == "EH" || level.Type == "EL") { lineColor = _colorEM;      dash = DashStyle.Dash; }
+                else if (level.Type == "VH" || level.Type == "VL") { lineColor = _colorVolBand; dash = DashStyle.Dot; }
+                else if (isStructure) { lineColor = _colorStructure; dash = DashStyle.Dot; }
+
+                int y = container.GetYByPrice((decimal)level.Price, false);
+
+                // Linie zeichnen
+                var pen = new RenderPen(lineColor, _lineWidth, dash);
+                context.DrawLine(pen, xLeft, y, xRight, y);
+
+                // Label zeichnen
+                string labelText = $"{(int)level.Price} | {level.Type} | {level.Label}";
+                context.DrawString(
+                    labelText,
+                    new RenderFont("Arial", _fontSize),
+                    lineColor,
+                    xLeft + 5,
+                    y - _fontSize - 2);
+            }
+
+            // ── Signature ─────────────────────────────────────────────────
+            var region = ChartInfo.ChartContainer.Region;
+            context.DrawString(
+                "GEX Levels Dashboard by PaiMei 2026",
+                new RenderFont("Arial", 9),
+                Color.FromArgb(187, 255, 255),
+                region.Left + 7,
+                region.Bottom - 95);
+        }
+    }
+}

@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\WickPaiPocSignal\bin\Release\WickPaiPocSignal.deps.json
+F:\Documents\ATASIndicator\WickPaiPocSignal\bin\Release\WickPaiPocSignal.dll
+F:\Documents\ATASIndicator\WickPaiPocSignal\bin\Release\WickPaiPocSignal.pdb
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.dll
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\refint\WickPaiPocSignal.dll
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\WickPaiPocSignal.pdb
+F:\Documents\ATASIndicator\WickPaiPocSignal\obj\Release\ref\WickPaiPocSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPaiPocSignal.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPaiPocSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPaiPocSignal.pdb

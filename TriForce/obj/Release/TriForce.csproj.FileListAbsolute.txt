@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.AssemblyInfo.cs
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\TriForce\bin\Release\TriForce.deps.json
+F:\Documents\ATASIndicator\TriForce\bin\Release\TriForce.dll
+F:\Documents\ATASIndicator\TriForce\bin\Release\TriForce.pdb
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.dll
+F:\Documents\ATASIndicator\TriForce\obj\Release\refint\TriForce.dll
+F:\Documents\ATASIndicator\TriForce\obj\Release\TriForce.pdb
+F:\Documents\ATASIndicator\TriForce\obj\Release\ref\TriForce.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TriForce.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TriForce.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\TriForce.pdb

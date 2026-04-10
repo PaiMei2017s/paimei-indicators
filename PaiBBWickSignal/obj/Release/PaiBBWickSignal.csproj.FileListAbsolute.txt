@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiBBWickSignal\bin\Release\PaiBBWickSignal.deps.json
+F:\Documents\ATASIndicator\PaiBBWickSignal\bin\Release\PaiBBWickSignal.dll
+F:\Documents\ATASIndicator\PaiBBWickSignal\bin\Release\PaiBBWickSignal.pdb
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.dll
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\refint\PaiBBWickSignal.dll
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\PaiBBWickSignal.pdb
+F:\Documents\ATASIndicator\PaiBBWickSignal\obj\Release\ref\PaiBBWickSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiBBWickSignal.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiBBWickSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiBBWickSignal.pdb

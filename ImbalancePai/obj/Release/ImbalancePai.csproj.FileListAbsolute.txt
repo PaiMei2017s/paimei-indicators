@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\ImbalancePai\bin\Release\ImbalancePai.deps.json
+F:\Documents\ATASIndicator\ImbalancePai\bin\Release\ImbalancePai.dll
+F:\Documents\ATASIndicator\ImbalancePai\bin\Release\ImbalancePai.pdb
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.AssemblyInfo.cs
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.dll
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\refint\ImbalancePai.dll
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ImbalancePai.pdb
+F:\Documents\ATASIndicator\ImbalancePai\obj\Release\ref\ImbalancePai.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalancePai.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalancePai.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ImbalancePai.pdb

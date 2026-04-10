@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiSignal\bin\Release\PaiSignal.deps.json
+F:\Documents\ATASIndicator\PaiSignal\bin\Release\PaiSignal.dll
+F:\Documents\ATASIndicator\PaiSignal\bin\Release\PaiSignal.pdb
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.dll
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\refint\PaiSignal.dll
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\PaiSignal.pdb
+F:\Documents\ATASIndicator\PaiSignal\obj\Release\ref\PaiSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiSignal.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiSignal.pdb

@@ -1,0 +1,24 @@
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\WickPocShortSignal\bin\Release\WickPocShortSignal.deps.json
+F:\Documents\ATASIndicator\WickPocShortSignal\bin\Release\WickPocShortSignal.dll
+F:\Documents\ATASIndicator\WickPocShortSignal\bin\Release\WickPocShortSignal.pdb
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.dll
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\refint\WickPocShortSignal.dll
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\WickPocShortSignal.pdb
+F:\Documents\ATASIndicator\WickPocShortSignal\obj\Release\ref\WickPocShortSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPocShortSignal.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPocShortSignal.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WickPocShortSignal.pdb
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.AssemblyInfo.cs
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.dll
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\refint\WickPocShortSignal.dll
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\WickPocShortSignal.pdb
+F:\Documents\ATASIndicator\WickPocShortSignal_perv\obj\Release\ref\WickPocShortSignal.dll

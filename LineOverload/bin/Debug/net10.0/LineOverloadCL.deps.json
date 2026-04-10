@@ -1,0 +1,2033 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "LineOverloadCL/1.0.0": {
+        "dependencies": {
+          "System.Drawing.Common": "10.0.5",
+          "ATAS.Indicators": "8.0.12.353",
+          "OFT.Core": "8.0.12.353",
+          "OFT.Platform": "8.0.12.353",
+          "OFT.Rendering": "8.0.12.353"
+        },
+        "runtime": {
+          "LineOverloadCL.dll": {}
+        }
+      },
+      "Microsoft.Win32.SystemEvents/10.0.5": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Win32.SystemEvents.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.526.15411"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net10.0/Microsoft.Win32.SystemEvents.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.526.15411"
+          }
+        }
+      },
+      "System.Drawing.Common/10.0.5": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "10.0.5"
+        },
+        "runtime": {
+          "lib/net10.0/System.Drawing.Common.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.526.15411"
+          },
+          "lib/net10.0/System.Private.Windows.Core.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.526.15411"
+          },
+          "lib/net10.0/System.Private.Windows.GdiPlus.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.526.15411"
+          }
+        }
+      },
+      "ATAS.Indicators/8.0.12.353": {
+        "runtime": {
+          "ATAS.Indicators.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "OFT.Core/8.0.12.353": {
+        "runtime": {
+          "OFT.Core.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "OFT.Platform/8.0.12.353": {
+        "runtime": {
+          "OFT.Platform.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        },
+        "resources": {
+          "de-de/OFT.Platform.resources.dll": {
+            "locale": "de-de"
+          },
+          "es-es/OFT.Platform.resources.dll": {
+            "locale": "es-es"
+          },
+          "ru-ru/OFT.Platform.resources.dll": {
+            "locale": "ru-ru"
+          }
+        }
+      },
+      "OFT.Rendering/8.0.12.353": {
+        "runtime": {
+          "OFT.Rendering.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "OFT.Attributes/1.0.0.0": {
+        "runtime": {
+          "OFT.Attributes.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Utils.Common/1.0.0.0": {
+        "runtime": {
+          "Utils.Common.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Newtonsoft.Json/13.0.0.0": {
+        "runtime": {
+          "Newtonsoft.Json.dll": {
+            "assemblyVersion": "13.0.0.0",
+            "fileVersion": "13.0.3.27908"
+          }
+        }
+      },
+      "ATAS.DataFeedsCore/8.0.12.353": {
+        "runtime": {
+          "ATAS.DataFeedsCore.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "DevExpress.Data.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Data.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Data.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "OFT.Platform.Core/8.0.12.353": {
+        "runtime": {
+          "OFT.Platform.Core.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "System.Runtime.Caching/10.0.0.0": {
+        "runtime": {
+          "System.Runtime.Caching.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "OFT.SystemStatistics/8.0.12.353": {
+        "runtime": {
+          "OFT.SystemStatistics.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "Utils.Windows/1.0.0.0": {
+        "runtime": {
+          "Utils.Windows.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        },
+        "resources": {
+          "de-de/Utils.Windows.resources.dll": {
+            "locale": "de-de"
+          },
+          "ru-ru/Utils.Windows.resources.dll": {
+            "locale": "ru-ru"
+          }
+        }
+      },
+      "OFT.Docking/8.0.12.353": {
+        "runtime": {
+          "OFT.Docking.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "Autofac/8.0.0.0": {
+        "runtime": {
+          "Autofac.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.0.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.Core.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Core.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Core.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Mvvm.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Mvvm.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "CommonServiceLocator/2.0.7.0": {
+        "runtime": {
+          "CommonServiceLocator.dll": {
+            "assemblyVersion": "2.0.7.0",
+            "fileVersion": "2.0.7.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.Docking.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Docking.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Docking.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Controls.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Controls.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Controls.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.RichEdit.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.RichEdit.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.RichEdit.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Grid.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Grid.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.Ribbon.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Ribbon.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Ribbon.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "OFT.Models/0.0.0.0": {
+        "runtime": {
+          "OFT.Models.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.Grid.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Grid.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Grid.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Grid.v25.2.Extensions/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Grid.v25.2.Extensions.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.LayoutControl.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.LayoutControl.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.LayoutControl.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "OFT.Rendering.Wpf/8.0.12.353": {
+        "runtime": {
+          "OFT.Rendering.Wpf.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "Microsoft.Web.WebView2.Wpf/1.0.2365.46": {
+        "runtime": {
+          "Microsoft.Web.WebView2.Wpf.dll": {
+            "assemblyVersion": "1.0.2365.46",
+            "fileVersion": "1.0.2365.46"
+          }
+        }
+      },
+      "Microsoft.Web.WebView2.Core/1.0.2365.46": {
+        "runtime": {
+          "Microsoft.Web.WebView2.Core.dll": {
+            "assemblyVersion": "1.0.2365.46",
+            "fileVersion": "1.0.2365.46"
+          }
+        }
+      },
+      "ATAS.Strategies/8.0.12.353": {
+        "runtime": {
+          "ATAS.Strategies.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        },
+        "resources": {
+          "ru-ru/ATAS.Strategies.resources.dll": {
+            "locale": "ru-ru"
+          }
+        }
+      },
+      "DevExpress.Xpf.Charts.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Charts.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Charts.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "ATAS.Types/8.0.12.353": {
+        "runtime": {
+          "ATAS.Types.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "CommunityToolkit.Mvvm/8.2.0.0": {
+        "runtime": {
+          "CommunityToolkit.Mvvm.dll": {
+            "assemblyVersion": "8.2.0.0",
+            "fileVersion": "8.2.2.1"
+          }
+        }
+      },
+      "OFT.Controls/8.0.12.353": {
+        "runtime": {
+          "OFT.Controls.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "DevExpress.Printing.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Printing.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Printing.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.PropertyGrid.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.PropertyGrid.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.PropertyGrid.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Accordion.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Accordion.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Xpf.PdfViewer.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.PdfViewer.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "OFT.Rendering.Vortice/8.0.12.353": {
+        "runtime": {
+          "OFT.Rendering.Vortice.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "OFT.Localization/1.0.0.0": {
+        "runtime": {
+          "OFT.Localization.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        },
+        "resources": {
+          "de-de/OFT.Localization.resources.dll": {
+            "locale": "de-de"
+          },
+          "es-es/OFT.Localization.resources.dll": {
+            "locale": "es-es"
+          },
+          "fr-fr/OFT.Localization.resources.dll": {
+            "locale": "fr-fr"
+          },
+          "hi-in/OFT.Localization.resources.dll": {
+            "locale": "hi-in"
+          },
+          "ru-ru/OFT.Localization.resources.dll": {
+            "locale": "ru-ru"
+          },
+          "zh-cn/OFT.Localization.resources.dll": {
+            "locale": "zh-cn"
+          }
+        }
+      },
+      "CoreAudio/2024.4.4.229": {
+        "runtime": {
+          "CoreAudio.dll": {
+            "assemblyVersion": "2024.4.4.229",
+            "fileVersion": "2024.4.4.229"
+          }
+        }
+      },
+      "DevExpress.Docs.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Docs.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Spreadsheet.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Spreadsheet.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Spreadsheet.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "Rendering.GDIPlus/1.0.0.0": {
+        "runtime": {
+          "Rendering.GDIPlus.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "SkiaSharp/3.116.0.0": {
+        "runtime": {
+          "SkiaSharp.dll": {
+            "assemblyVersion": "3.116.0.0",
+            "fileVersion": "3.116.1.0"
+          }
+        }
+      },
+      "DevExpress.Data.Desktop.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Data.Desktop.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "OFT.Rendering.OpenGL/8.0.12.353": {
+        "runtime": {
+          "OFT.Rendering.OpenGL.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "Autofac.Extras.CommonServiceLocator/6.1.0.0": {
+        "runtime": {
+          "Autofac.Extras.CommonServiceLocator.dll": {
+            "assemblyVersion": "6.1.0.0",
+            "fileVersion": "6.1.0.0"
+          }
+        }
+      },
+      "DevExpress.Office.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Office.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Office.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "OFT.Sbe/8.0.12.353": {
+        "runtime": {
+          "OFT.Sbe.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "DevExpress.Xpf.DocumentViewer.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.DocumentViewer.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.DocumentViewer.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "System.Management/10.0.0.0": {
+        "runtime": {
+          "System.Management.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "protobuf-net.Core/3.0.0.0": {
+        "runtime": {
+          "protobuf-net.Core.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.2.45.36865"
+          }
+        }
+      },
+      "Microsoft.Extensions.ObjectPool/10.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.ObjectPool.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "protobuf-net/3.0.0.0": {
+        "runtime": {
+          "protobuf-net.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.2.45.36865"
+          }
+        }
+      },
+      "CommandLine/2.9.1.0": {
+        "runtime": {
+          "CommandLine.dll": {
+            "assemblyVersion": "2.9.1.0",
+            "fileVersion": "2.9.1.0"
+          }
+        }
+      },
+      "websocket-sharp/1.0.1.0": {
+        "runtime": {
+          "websocket-sharp.dll": {
+            "assemblyVersion": "1.0.1.0",
+            "fileVersion": "1.0.1.0"
+          }
+        }
+      },
+      "Pipelines.Sockets.Unofficial/1.0.0.0": {
+        "runtime": {
+          "Pipelines.Sockets.Unofficial.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "2.1.11.56636"
+          }
+        }
+      },
+      "log4net/2.0.15.0": {
+        "runtime": {
+          "log4net.dll": {
+            "assemblyVersion": "2.0.15.0",
+            "fileVersion": "2.0.15.0"
+          }
+        }
+      },
+      "Macross.Json.Extensions/3.0.0.22164": {
+        "runtime": {
+          "Macross.Json.Extensions.dll": {
+            "assemblyVersion": "3.0.0.22164",
+            "fileVersion": "3.0.0.0"
+          }
+        }
+      },
+      "ATAS.Indicators.Other/8.0.12.353": {
+        "runtime": {
+          "ATAS.Indicators.Other.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        }
+      },
+      "ATAS.Indicators.Technical/8.0.12.353": {
+        "runtime": {
+          "ATAS.Indicators.Technical.dll": {
+            "assemblyVersion": "8.0.12.353",
+            "fileVersion": "8.0.12.353"
+          }
+        },
+        "resources": {
+          "de-de/ATAS.Indicators.Technical.resources.dll": {
+            "locale": "de-de"
+          },
+          "ru-ru/ATAS.Indicators.Technical.resources.dll": {
+            "locale": "ru-ru"
+          }
+        }
+      },
+      "System.ServiceModel.Syndication/10.0.0.0": {
+        "runtime": {
+          "System.ServiceModel.Syndication.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "QLNet/1.13.0.0": {
+        "runtime": {
+          "QLNet.dll": {
+            "assemblyVersion": "1.13.0.0",
+            "fileVersion": "1.13.0.0"
+          }
+        }
+      },
+      "System.Reflection.MetadataLoadContext/9.0.0.5": {
+        "runtime": {
+          "System.Reflection.MetadataLoadContext.dll": {
+            "assemblyVersion": "9.0.0.5",
+            "fileVersion": "9.0.525.21509"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Client.Core/9.0.8.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.SignalR.Client.Core.dll": {
+            "assemblyVersion": "9.0.8.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Http.Connections.Client/9.0.8.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.Http.Connections.Client.dll": {
+            "assemblyVersion": "9.0.8.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "NAudio.Core/2.2.1.0": {
+        "runtime": {
+          "NAudio.Core.dll": {
+            "assemblyVersion": "2.2.1.0",
+            "fileVersion": "2.2.1.0"
+          }
+        }
+      },
+      "NAudio.WinMM/2.2.1.0": {
+        "runtime": {
+          "NAudio.WinMM.dll": {
+            "assemblyVersion": "2.2.1.0",
+            "fileVersion": "2.2.1.0"
+          }
+        }
+      },
+      "NAudio/2.2.1.0": {
+        "runtime": {
+          "NAudio.dll": {
+            "assemblyVersion": "2.2.1.0",
+            "fileVersion": "2.2.1.0"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Client/9.0.8.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.SignalR.Client.dll": {
+            "assemblyVersion": "9.0.8.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "DevExpress.Xpf.Layout.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Layout.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "OFT.Editors/1.0.0.0": {
+        "runtime": {
+          "OFT.Editors.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "DevExpress.Drawing.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Drawing.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Pdf.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Pdf.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Pdf.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Printing.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Printing.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpf.Printing.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.RichEdit.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.RichEdit.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.RichEdit.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Xpf.Office.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpf.Office.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Images.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Images.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "OpenTK.Windowing.GraphicsLibraryFramework/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Windowing.GraphicsLibraryFramework.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "OpenTK.Windowing.Desktop/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Windowing.Desktop.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "OpenTK.WinForms/1.0.0.0": {
+        "runtime": {
+          "OpenTK.WinForms.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "OpenTK.Windowing.Common/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Windowing.Common.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "OpenTK.Mathematics/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Mathematics.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "DevExpress.Charts.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Charts.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.DataVisualization.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.DataVisualization.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "System.ServiceModel.Primitives/8.1.2.0": {
+        "runtime": {
+          "System.ServiceModel.Primitives.dll": {
+            "assemblyVersion": "8.1.2.0",
+            "fileVersion": "8.100.225.15402"
+          }
+        },
+        "resources": {
+          "cs/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "cs"
+          },
+          "de/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "de"
+          },
+          "es/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "es"
+          },
+          "fr/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "fr"
+          },
+          "it/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "it"
+          },
+          "ja/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "ja"
+          },
+          "ko/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "ko"
+          },
+          "pl/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "pl"
+          },
+          "pt-BR/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "pt-BR"
+          },
+          "ru/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "ru"
+          },
+          "tr/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "tr"
+          },
+          "zh-Hans/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "zh-Hans"
+          },
+          "zh-Hant/System.ServiceModel.Primitives.resources.dll": {
+            "locale": "zh-Hant"
+          }
+        }
+      },
+      "System.ServiceModel.Http/8.1.2.0": {
+        "runtime": {
+          "System.ServiceModel.Http.dll": {
+            "assemblyVersion": "8.1.2.0",
+            "fileVersion": "8.100.225.15402"
+          }
+        },
+        "resources": {
+          "cs/System.ServiceModel.Http.resources.dll": {
+            "locale": "cs"
+          },
+          "de/System.ServiceModel.Http.resources.dll": {
+            "locale": "de"
+          },
+          "es/System.ServiceModel.Http.resources.dll": {
+            "locale": "es"
+          },
+          "fr/System.ServiceModel.Http.resources.dll": {
+            "locale": "fr"
+          },
+          "it/System.ServiceModel.Http.resources.dll": {
+            "locale": "it"
+          },
+          "ja/System.ServiceModel.Http.resources.dll": {
+            "locale": "ja"
+          },
+          "ko/System.ServiceModel.Http.resources.dll": {
+            "locale": "ko"
+          },
+          "pl/System.ServiceModel.Http.resources.dll": {
+            "locale": "pl"
+          },
+          "pt-BR/System.ServiceModel.Http.resources.dll": {
+            "locale": "pt-BR"
+          },
+          "ru/System.ServiceModel.Http.resources.dll": {
+            "locale": "ru"
+          },
+          "tr/System.ServiceModel.Http.resources.dll": {
+            "locale": "tr"
+          },
+          "zh-Hans/System.ServiceModel.Http.resources.dll": {
+            "locale": "zh-Hans"
+          },
+          "zh-Hant/System.ServiceModel.Http.resources.dll": {
+            "locale": "zh-Hant"
+          }
+        }
+      },
+      "DevExpress.Pdf.v25.2.Drawing/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Pdf.v25.2.Drawing.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "Vortice.Direct2D1/3.3.4.0": {
+        "runtime": {
+          "Vortice.Direct2D1.dll": {
+            "assemblyVersion": "3.3.4.0",
+            "fileVersion": "3.3.4.0"
+          }
+        }
+      },
+      "Vortice.DXGI/3.3.4.0": {
+        "runtime": {
+          "Vortice.DXGI.dll": {
+            "assemblyVersion": "3.3.4.0",
+            "fileVersion": "3.3.4.0"
+          }
+        }
+      },
+      "Vortice.Direct3D11/3.3.4.0": {
+        "runtime": {
+          "Vortice.Direct3D11.dll": {
+            "assemblyVersion": "3.3.4.0",
+            "fileVersion": "3.3.4.0"
+          }
+        }
+      },
+      "Vortice.DirectX/3.3.4.0": {
+        "runtime": {
+          "Vortice.DirectX.dll": {
+            "assemblyVersion": "3.3.4.0",
+            "fileVersion": "3.3.4.0"
+          }
+        }
+      },
+      "SharpGen.Runtime/2.1.2.0": {
+        "runtime": {
+          "SharpGen.Runtime.dll": {
+            "assemblyVersion": "2.1.2.0",
+            "fileVersion": "2.1.2.0"
+          }
+        }
+      },
+      "Vortice.Mathematics/1.7.2.0": {
+        "runtime": {
+          "Vortice.Mathematics.dll": {
+            "assemblyVersion": "1.7.2.0",
+            "fileVersion": "1.7.2.0"
+          }
+        }
+      },
+      "System.Security.Cryptography.Xml/8.0.0.0": {
+        "runtime": {
+          "System.Security.Cryptography.Xml.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610"
+          }
+        }
+      },
+      "System.Security.Cryptography.Pkcs/8.0.0.0": {
+        "runtime": {
+          "System.Security.Cryptography.Pkcs.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610"
+          }
+        }
+      },
+      "DevExpress.XtraTreeMap.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.XtraTreeMap.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.XtraCharts.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.XtraCharts.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.DataAccess.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.DataAccess.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.DataAccess.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.Sparkline.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Sparkline.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Sparkline.v25.2.Core.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "System.Data.OleDb/8.0.0.1": {
+        "runtime": {
+          "System.Data.OleDb.dll": {
+            "assemblyVersion": "8.0.0.1",
+            "fileVersion": "8.0.1024.46610"
+          }
+        }
+      },
+      "OpenTK.Graphics/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Graphics.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "CommunityToolkit.HighPerformance/8.2.0.0": {
+        "runtime": {
+          "CommunityToolkit.HighPerformance.dll": {
+            "assemblyVersion": "8.2.0.0",
+            "fileVersion": "8.2.2.1"
+          }
+        }
+      },
+      "StbImageSharp/2.27.13.0": {
+        "runtime": {
+          "StbImageSharp.dll": {
+            "assemblyVersion": "2.27.13.0",
+            "fileVersion": "2.27.13.0"
+          }
+        }
+      },
+      "System.CodeDom/10.0.0.0": {
+        "runtime": {
+          "System.CodeDom.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.25.52411"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Common/9.0.0.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.SignalR.Common.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging.Abstractions/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.Logging.Abstractions.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Connections.Abstractions/9.0.0.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.Connections.Abstractions.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "Microsoft.Extensions.Options/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.Options.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.Extensions.Logging/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.Logging.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.SignalR.Protocols.Json/9.0.0.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.SignalR.Protocols.Json.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.DependencyInjection.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36511"
+          }
+        }
+      },
+      "Microsoft.Extensions.Features/9.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.Features.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "Microsoft.AspNetCore.Http.Connections.Common/9.0.0.0": {
+        "runtime": {
+          "Microsoft.AspNetCore.Http.Connections.Common.dll": {
+            "assemblyVersion": "9.0.0.0",
+            "fileVersion": "9.0.825.36808"
+          }
+        }
+      },
+      "NAudio.Wasapi/2.2.1.0": {
+        "runtime": {
+          "NAudio.Wasapi.dll": {
+            "assemblyVersion": "2.2.1.0",
+            "fileVersion": "2.2.1.0"
+          }
+        }
+      },
+      "OpenTK.Core/4.0.0.0": {
+        "runtime": {
+          "OpenTK.Core.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.0.0"
+          }
+        }
+      },
+      "SharpGen.Runtime.COM/2.1.2.0": {
+        "runtime": {
+          "SharpGen.Runtime.COM.dll": {
+            "assemblyVersion": "2.1.2.0",
+            "fileVersion": "2.1.2.0"
+          }
+        }
+      },
+      "DevExpress.TreeMap.v25.2.Core/25.2.3.0": {
+        "runtime": {
+          "DevExpress.TreeMap.v25.2.Core.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "DevExpress.Xpo.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.Xpo.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        },
+        "resources": {
+          "de/DevExpress.Xpo.v25.2.resources.dll": {
+            "locale": "de"
+          }
+        }
+      },
+      "DevExpress.CodeParser.v25.2/25.2.3.0": {
+        "runtime": {
+          "DevExpress.CodeParser.v25.2.dll": {
+            "assemblyVersion": "25.2.3.0",
+            "fileVersion": "25.2.3.0"
+          }
+        }
+      },
+      "Microsoft.Extensions.Configuration.Json/8.0.0.0": {
+        "runtime": {
+          "Microsoft.Extensions.Configuration.Json.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.1024.46610"
+          }
+        }
+      },
+      "System.ServiceModel.NetTcp/8.1.2.0": {
+        "runtime": {
+          "System.ServiceModel.NetTcp.dll": {
+            "assemblyVersion": "8.1.2.0",
+            "fileVersion": "8.100.225.15402"
+          }
+        },
+        "resources": {
+          "cs/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "cs"
+          },
+          "de/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "de"
+          },
+          "es/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "es"
+          },
+          "fr/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "fr"
+          },
+          "it/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "it"
+          },
+          "ja/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "ja"
+          },
+          "ko/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "ko"
+          },
+          "pl/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "pl"
+          },
+          "pt-BR/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "pt-BR"
+          },
+          "ru/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "ru"
+          },
+          "tr/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "tr"
+          },
+          "zh-Hans/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "zh-Hans"
+          },
+          "zh-Hant/System.ServiceModel.NetTcp.resources.dll": {
+            "locale": "zh-Hant"
+          }
+        }
+      },
+      "System.ServiceModel.NetFramingBase/8.1.2.0": {
+        "runtime": {
+          "System.ServiceModel.NetFramingBase.dll": {
+            "assemblyVersion": "8.1.2.0",
+            "fileVersion": "8.100.225.15402"
+          }
+        },
+        "resources": {
+          "cs/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "cs"
+          },
+          "de/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "de"
+          },
+          "es/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "es"
+          },
+          "fr/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "fr"
+          },
+          "it/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "it"
+          },
+          "ja/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "ja"
+          },
+          "ko/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "ko"
+          },
+          "pl/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "pl"
+          },
+          "pt-BR/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "pt-BR"
+          },
+          "ru/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "ru"
+          },
+          "tr/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "tr"
+          },
+          "zh-Hans/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "zh-Hans"
+          },
+          "zh-Hant/System.ServiceModel.NetFramingBase.resources.dll": {
+            "locale": "zh-Hant"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LineOverloadCL/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Win32.SystemEvents/10.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-a7rC0Qb5JGiA4f4ooqQjsx17LgYkb9feOcMNGyBXGqYmqC4ZoLbrV98zn7Kr5Z39BIU10Bti80Jwm/QAw+45VA==",
+      "path": "microsoft.win32.systemevents/10.0.5",
+      "hashPath": "microsoft.win32.systemevents.10.0.5.nupkg.sha512"
+    },
+    "System.Drawing.Common/10.0.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FYgPPbii/9Prh7RuY1gaxSyik7Ysw594K0uCHggDxHDgl7mfk8c4UlwluKjQoMquVGLce7Jld4DjjsnuYK3m7g==",
+      "path": "system.drawing.common/10.0.5",
+      "hashPath": "system.drawing.common.10.0.5.nupkg.sha512"
+    },
+    "ATAS.Indicators/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Core/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Platform/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Rendering/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Attributes/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Utils.Common/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Newtonsoft.Json/13.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ATAS.DataFeedsCore/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Data.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Platform.Core/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Runtime.Caching/10.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.SystemStatistics/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Utils.Windows/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Docking/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Autofac/8.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Core.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Mvvm.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommonServiceLocator/2.0.7.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Docking.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Controls.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.RichEdit.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Grid.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Ribbon.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Models/0.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Grid.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Grid.v25.2.Extensions/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.LayoutControl.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Rendering.Wpf/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Web.WebView2.Wpf/1.0.2365.46": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Web.WebView2.Core/1.0.2365.46": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ATAS.Strategies/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Charts.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ATAS.Types/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommunityToolkit.Mvvm/8.2.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Controls/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Printing.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.PropertyGrid.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Accordion.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.PdfViewer.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Rendering.Vortice/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Localization/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CoreAudio/2024.4.4.229": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Docs.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Spreadsheet.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Rendering.GDIPlus/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SkiaSharp/3.116.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Data.Desktop.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Rendering.OpenGL/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Autofac.Extras.CommonServiceLocator/6.1.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Office.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Sbe/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.DocumentViewer.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Management/10.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "protobuf-net.Core/3.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.ObjectPool/10.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "protobuf-net/3.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommandLine/2.9.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "websocket-sharp/1.0.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Pipelines.Sockets.Unofficial/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "log4net/2.0.15.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Macross.Json.Extensions/3.0.0.22164": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ATAS.Indicators.Other/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ATAS.Indicators.Technical/8.0.12.353": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceModel.Syndication/10.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "QLNet/1.13.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Reflection.MetadataLoadContext/9.0.0.5": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.SignalR.Client.Core/9.0.8.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.Http.Connections.Client/9.0.8.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NAudio.Core/2.2.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NAudio.WinMM/2.2.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NAudio/2.2.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.SignalR.Client/9.0.8.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Layout.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OFT.Editors/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Drawing.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Pdf.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Printing.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.RichEdit.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpf.Office.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Images.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Windowing.GraphicsLibraryFramework/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Windowing.Desktop/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.WinForms/1.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Windowing.Common/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Mathematics/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Charts.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.DataVisualization.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceModel.Primitives/8.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceModel.Http/8.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Pdf.v25.2.Drawing/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Vortice.Direct2D1/3.3.4.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Vortice.DXGI/3.3.4.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Vortice.Direct3D11/3.3.4.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Vortice.DirectX/3.3.4.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharpGen.Runtime/2.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Vortice.Mathematics/1.7.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Security.Cryptography.Xml/8.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Security.Cryptography.Pkcs/8.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.XtraTreeMap.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.XtraCharts.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.DataAccess.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Sparkline.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.Data.OleDb/8.0.0.1": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Graphics/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "CommunityToolkit.HighPerformance/8.2.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "StbImageSharp/2.27.13.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.CodeDom/10.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.SignalR.Common/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.Logging.Abstractions/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.Connections.Abstractions/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.Options/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.Logging/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.SignalR.Protocols.Json/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.DependencyInjection/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.Features/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.AspNetCore.Http.Connections.Common/9.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NAudio.Wasapi/2.2.1.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "OpenTK.Core/4.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SharpGen.Runtime.COM/2.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.TreeMap.v25.2.Core/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.Xpo.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "DevExpress.CodeParser.v25.2/25.2.3.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Extensions.Configuration.Json/8.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceModel.NetTcp/8.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "System.ServiceModel.NetFramingBase/8.1.2.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

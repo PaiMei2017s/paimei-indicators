@@ -1,0 +1,389 @@
+// ============================================================
+//  WyckoffSignals — ATAS Indikator
+//
+//  Erkennt klassische Wyckoff-Muster:
+//  • Spring   — falscher Ausbruch unter N-Bar-Tief → bullish
+//  • Upthrust — falscher Ausbruch über N-Bar-Hoch  → bearish
+//
+//  Ausgabe:
+//  • Kerzenfarbe der Signal-Kerze ändern
+//  • Label ▲ / ▼ unter/über der Kerze
+//  • Webhook bei Erkennung
+//
+//  Version : 1.0
+//  Autor   : PaiMei / Claude
+// ============================================================
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Drawing;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using ATAS.Indicators;
+using OFT.Rendering.Context;
+using OFT.Rendering.Settings;
+using OFT.Rendering.Tools;
+using MediaColor = System.Windows.Media.Color;
+
+namespace ATAS.Indicators.Custom
+{
+    [DisplayName("Wyckoff Signals")]
+    [Description("Spring & Upthrust Erkennung nach Wyckoff mit Label, Kerbenfarbe und Webhook")]
+    [Category("PaiMei")]
+    public class WyckoffSignals : Indicator
+    {
+        private static readonly HttpClient _http = new HttpClient
+            { Timeout = TimeSpan.FromSeconds(5) };
+
+        // ════════════════════════════════════════════════════
+        //  SPRING SETTINGS
+        // ════════════════════════════════════════════════════
+
+        private bool _showSpring    = true;
+        private int  _springLookback = 20;
+        private int  _springMinTicks = 1;
+        private bool _springVolume  = false;
+        private Color _springColor  = Color.FromArgb(255,  50, 220, 100);  // Grün
+
+        [Display(Name = "Spring anzeigen",            GroupName = "1. Spring (Bullish)", Order = 1)]
+        public bool ShowSpring { get => _showSpring; set { _showSpring = value; RecalculateValues(); } }
+
+        [Display(Name = "Lookback-Periode (Bars)",    GroupName = "1. Spring (Bullish)", Order = 2)]
+        [Range(2, 200)]
+        public int SpringLookback { get => _springLookback; set { _springLookback = value; RecalculateValues(); } }
+
+        [Display(Name = "Min. Ausbruch (Ticks)",      GroupName = "1. Spring (Bullish)", Order = 3)]
+        [Range(1, 100)]
+        public int SpringMinTicks { get => _springMinTicks; set { _springMinTicks = value; RecalculateValues(); } }
+
+        [Display(Name = "Volumen-Bestätigung",        GroupName = "1. Spring (Bullish)", Order = 4)]
+        public bool SpringVolume { get => _springVolume; set { _springVolume = value; RecalculateValues(); } }
+
+        [Display(Name = "Signal-Farbe",               GroupName = "1. Spring (Bullish)", Order = 5)]
+        public Color SpringColor { get => _springColor; set { _springColor = value; RecalculateValues(); } }
+
+        // ════════════════════════════════════════════════════
+        //  UPTHRUST SETTINGS
+        // ════════════════════════════════════════════════════
+
+        private bool _showUpthrust     = true;
+        private int  _upthrustLookback  = 20;
+        private int  _upthrustMinTicks  = 1;
+        private bool _upthrustVolume    = false;
+        private Color _upthrustColor    = Color.FromArgb(255, 220,  50,  80);  // Rot
+
+        [Display(Name = "Upthrust anzeigen",          GroupName = "2. Upthrust (Bearish)", Order = 1)]
+        public bool ShowUpthrust { get => _showUpthrust; set { _showUpthrust = value; RecalculateValues(); } }
+
+        [Display(Name = "Lookback-Periode (Bars)",    GroupName = "2. Upthrust (Bearish)", Order = 2)]
+        [Range(2, 200)]
+        public int UpthrustLookback { get => _upthrustLookback; set { _upthrustLookback = value; RecalculateValues(); } }
+
+        [Display(Name = "Min. Ausbruch (Ticks)",      GroupName = "2. Upthrust (Bearish)", Order = 3)]
+        [Range(1, 100)]
+        public int UpthrustMinTicks { get => _upthrustMinTicks; set { _upthrustMinTicks = value; RecalculateValues(); } }
+
+        [Display(Name = "Volumen-Bestätigung",        GroupName = "2. Upthrust (Bearish)", Order = 4)]
+        public bool UpthrustVolume { get => _upthrustVolume; set { _upthrustVolume = value; RecalculateValues(); } }
+
+        [Display(Name = "Signal-Farbe",               GroupName = "2. Upthrust (Bearish)", Order = 5)]
+        public Color UpthrustColor { get => _upthrustColor; set { _upthrustColor = value; RecalculateValues(); } }
+
+        // ════════════════════════════════════════════════════
+        //  VOLUMEN-FILTER
+        // ════════════════════════════════════════════════════
+
+        private int _volLookback = 20;
+
+        [Display(Name = "Volumen Lookback (Bars)",    GroupName = "3. Volumen-Filter", Order = 1)]
+        [Range(5, 100)]
+        public int VolLookback { get => _volLookback; set { _volLookback = value; RecalculateValues(); } }
+
+        // ════════════════════════════════════════════════════
+        //  LABEL SETTINGS
+        // ════════════════════════════════════════════════════
+
+        private bool  _showLabels  = true;
+        private float _labelSize   = 9f;
+        private bool  _showText    = true;
+
+        [Display(Name = "Labels anzeigen",            GroupName = "4. Labels", Order = 1)]
+        public bool ShowLabels { get => _showLabels; set { _showLabels = value; RedrawChart(); } }
+
+        [Display(Name = "Text (Spring/Upthrust)",     GroupName = "4. Labels", Order = 2)]
+        public bool ShowText { get => _showText; set { _showText = value; RedrawChart(); } }
+
+        [Display(Name = "Schriftgröße",               GroupName = "4. Labels", Order = 3)]
+        [Range(6f, 16f)]
+        public float LabelSize { get => _labelSize; set { _labelSize = value; RedrawChart(); } }
+
+        // ════════════════════════════════════════════════════
+        //  KERZENFARBE
+        // ════════════════════════════════════════════════════
+
+        private bool _colorCandles = true;
+
+        [Display(Name = "Signal-Kerze einfärben",     GroupName = "5. Kerzenfarbe", Order = 1)]
+        public bool ColorCandles { get => _colorCandles; set { _colorCandles = value; RecalculateValues(); } }
+
+        // ════════════════════════════════════════════════════
+        //  WEBHOOK
+        // ════════════════════════════════════════════════════
+
+        private bool   _useWebhook = false;
+        private string _webhookUrl = "https://n8n.srv1386793.hstgr.cloud/webhook/wyckoffsignals";
+
+        [Display(Name = "Webhook aktiv?",             GroupName = "6. Webhook", Order = 1)]
+        public bool UseWebhook { get => _useWebhook; set { _useWebhook = value; RecalculateValues(); } }
+
+        [Display(Name = "Webhook URL",                GroupName = "6. Webhook", Order = 2)]
+        public string WebhookUrl { get => _webhookUrl; set { _webhookUrl = value; } }
+
+        // ════════════════════════════════════════════════════
+        //  DATA SERIES — native Kerbenfarbe
+        // ════════════════════════════════════════════════════
+
+        private readonly PaintbarsDataSeries _paintBars;
+
+        // ════════════════════════════════════════════════════
+        //  INTERNER TYP — Signal für OnRender
+        // ════════════════════════════════════════════════════
+
+        private class WyckoffSignal
+        {
+            public int     Bar;
+            public bool    IsSpring;   // true = Spring, false = Upthrust
+            public decimal Price;      // Low (Spring) oder High (Upthrust)
+            public decimal RefLevel;   // durchbrochenes N-Bar-Low/High
+        }
+
+        private readonly List<WyckoffSignal> _signals = new List<WyckoffSignal>();
+        private int _lastWebhookBar = -1;
+
+        // ════════════════════════════════════════════════════
+        //  CONSTRUCTOR
+        // ════════════════════════════════════════════════════
+
+        public WyckoffSignals() : base(true)
+        {
+            DenyToChangePanel     = true;
+            EnableCustomDrawing   = true;
+            SubscribeToDrawingEvents(DrawingLayouts.Historical);
+
+            _paintBars = new PaintbarsDataSeries("PaintBars", "Wyckoff Candles")
+            {
+                IsHidden = true,
+            };
+
+            DataSeries[0] = _paintBars;
+        }
+
+        // ════════════════════════════════════════════════════
+        //  Hilfsmethode: System.Drawing.Color → WPF Color
+        // ════════════════════════════════════════════════════
+
+        private static MediaColor ToWpf(Color c) =>
+            MediaColor.FromArgb(c.A, c.R, c.G, c.B);
+
+        // ════════════════════════════════════════════════════
+        //  OnCalculate
+        // ════════════════════════════════════════════════════
+
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            if (bar == 0)
+            {
+                _signals.Clear();
+                return;
+            }
+
+            // Brauchen mindestens Lookback Bars
+            int maxLookback = Math.Max(_springLookback, _upthrustLookback);
+            if (bar < maxLookback + 1) return;
+
+            var candle   = GetCandle(bar);
+            decimal tick = InstrumentInfo?.TickSize ?? 0.25m;
+
+            // Durchschnittsvolumen der letzten N Bars
+            decimal avgVol = 0m;
+            if (_springVolume || _upthrustVolume)
+            {
+                for (int i = 1; i <= _volLookback && bar - i >= 0; i++)
+                    avgVol += GetCandle(bar - i).Volume;
+                avgVol /= _volLookback;
+            }
+
+            // ── SPRING Erkennung ──────────────────────────────────────────
+            // 1. Berechne Tief der letzten N Bars (exkl. aktuelle)
+            // 2. Aktuelles Low bricht dieses Tief um mind. MinTicks
+            // 3. Close schließt ÜBER dem Referenz-Tief (Wickerhole → zurück)
+            if (_showSpring)
+            {
+                decimal refLow = decimal.MaxValue;
+                for (int i = 1; i <= _springLookback; i++)
+                    if (bar - i >= 0 && GetCandle(bar - i).Low < refLow)
+                        refLow = GetCandle(bar - i).Low;
+
+                bool breakout  = candle.Low  < refLow - (tick * _springMinTicks);
+                bool closeBack = candle.Close > refLow;
+                bool volOk     = !_springVolume || candle.Volume > avgVol;
+
+                if (breakout && closeBack && volOk)
+                {
+                    _signals.Add(new WyckoffSignal
+                    {
+                        Bar      = bar,
+                        IsSpring = true,
+                        Price    = candle.Low,
+                        RefLevel = refLow,
+                    });
+
+                    if (_colorCandles)
+                        _paintBars[bar] = ToWpf(_springColor);
+
+                    if (_useWebhook && bar == CurrentBar && bar != _lastWebhookBar)
+                    {
+                        _lastWebhookBar = bar;
+                        _ = SendWebhookAsync("spring", candle.Low, refLow,
+                            candle.High, candle.Low, candle.Close);
+                    }
+                }
+            }
+
+            // ── UPTHRUST Erkennung ────────────────────────────────────────
+            // 1. Berechne Hoch der letzten N Bars (exkl. aktuelle)
+            // 2. Aktuelles High bricht dieses Hoch um mind. MinTicks
+            // 3. Close schließt UNTER dem Referenz-Hoch (Wick nach unten → zurück)
+            if (_showUpthrust)
+            {
+                decimal refHigh = decimal.MinValue;
+                for (int i = 1; i <= _upthrustLookback; i++)
+                    if (bar - i >= 0 && GetCandle(bar - i).High > refHigh)
+                        refHigh = GetCandle(bar - i).High;
+
+                bool breakout  = candle.High  > refHigh + (tick * _upthrustMinTicks);
+                bool closeBack = candle.Close < refHigh;
+                bool volOk     = !_upthrustVolume || candle.Volume > avgVol;
+
+                if (breakout && closeBack && volOk)
+                {
+                    _signals.Add(new WyckoffSignal
+                    {
+                        Bar      = bar,
+                        IsSpring = false,
+                        Price    = candle.High,
+                        RefLevel = refHigh,
+                    });
+
+                    if (_colorCandles)
+                        _paintBars[bar] = ToWpf(_upthrustColor);
+
+                    if (_useWebhook && bar == CurrentBar && bar != _lastWebhookBar)
+                    {
+                        _lastWebhookBar = bar;
+                        _ = SendWebhookAsync("upthrust", candle.High, refHigh,
+                            candle.High, candle.Low, candle.Close);
+                    }
+                }
+            }
+        }
+
+        // ════════════════════════════════════════════════════
+        //  OnRender — Labels
+        // ════════════════════════════════════════════════════
+
+        protected override void OnRender(RenderContext context, DrawingLayouts layout)
+        {
+            if (ChartInfo is null || _signals.Count == 0) return;
+            if (layout != DrawingLayouts.Historical) return;
+            if (!_showLabels) return;
+
+            var region = ChartInfo.Region;
+            var font   = new RenderFont("Arial", _labelSize);
+
+            foreach (var sig in _signals)
+            {
+                int x = ChartInfo.GetXByBar(sig.Bar);
+                if (x < region.Left || x > region.Right) continue;
+
+                var    candle  = GetCandle(sig.Bar);
+                Color  col     = sig.IsSpring ? _springColor : _upthrustColor;
+
+                // ── Label ─────────────────────────────────────────────────
+                if (_showLabels)
+                {
+                    string arrow   = sig.IsSpring ? "▲" : "▼";
+                    string txt     = _showText
+                        ? (sig.IsSpring ? "Spring" : "Upthrust")
+                        : "";
+                    string label   = txt.Length > 0 ? $"{arrow} {txt}" : arrow;
+                    var    sz      = context.MeasureString(label, font);
+
+                    if (sig.IsSpring)
+                    {
+                        int y = ChartInfo.GetYByPrice(candle.Low, false) + 4;
+                        context.DrawString(label, font, col,
+                            x - (int)(sz.Width / 2), y);
+                    }
+                    else
+                    {
+                        int y = ChartInfo.GetYByPrice(candle.High, false) - (int)sz.Height - 4;
+                        context.DrawString(label, font, col,
+                            x - (int)(sz.Width / 2), y);
+                    }
+                }
+            }
+
+            // ── Signatur ──────────────────────────────────────────────────
+            try
+            {
+                var sig2 = ChartInfo.ChartContainer.Region;
+                context.DrawString(
+                    "©  Copyright Created by PAIMEI 2026  |  Wyckoff Signals  v1.0",
+                    new RenderFont("Arial", 9), Color.FromArgb(140, 255, 255, 255),
+                    sig2.Left + 7, sig2.Bottom - 95);
+            }
+            catch
+            {
+                context.DrawString(
+                    "©  Copyright Created by PAIMEI 2026  |  Wyckoff Signals  v1.0",
+                    new RenderFont("Arial", 9), Color.FromArgb(140, 255, 255, 255),
+                    region.Left + 7, region.Bottom - 20);
+            }
+        }
+
+        // ════════════════════════════════════════════════════
+        //  Webhook
+        // ════════════════════════════════════════════════════
+
+        private async Task SendWebhookAsync(
+            string eventType, decimal signalPrice, decimal refLevel,
+            decimal high, decimal low, decimal close)
+        {
+            try
+            {
+                var ic = System.Globalization.CultureInfo.InvariantCulture;
+                string json = "{"
+                    + $"\"indicator\":\"WyckoffSignals\",\"version\":\"1.0\","
+                    + $"\"symbol\":\"{InstrumentInfo?.Instrument ?? "Unknown"}\","
+                    + $"\"timeframe\":\"{ChartInfo?.TimeFrame?.ToString() ?? "Unknown"}\","
+                    + $"\"time\":\"{DateTime.UtcNow:yyyy-MM-ddTHH:mm:ssZ}\","
+                    + $"\"event\":\"{eventType}\","
+                    + $"\"signalPrice\":{signalPrice.ToString("F2", ic)},"
+                    + $"\"refLevel\":{refLevel.ToString("F2",   ic)},"
+                    + $"\"high\":{high.ToString("F2",  ic)},"
+                    + $"\"low\":{low.ToString("F2",   ic)},"
+                    + $"\"close\":{close.ToString("F2", ic)}"
+                    + "}";
+
+                await _http.PostAsync(_webhookUrl,
+                    new StringContent(json, Encoding.UTF8, "application/json"))
+                    .ConfigureAwait(false);
+            }
+            catch { }
+        }
+    }
+}

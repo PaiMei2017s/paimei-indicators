@@ -1,0 +1,477 @@
+// ============================================================
+//  HVN/LVN Levels WH – ATAS Indikator (Webhook Edition)
+//  Erkennt HVN/LVN innerhalb der Value Area eines konfigurierbaren
+//  Volumenprofils und feuert Webhooks bei Price-Events:
+//    → "touch"       : Kerze berührt oder durchsticht ein Level
+//    → "close_above" : Kerze schließt über einem zuvor berührten Level (SL-Invalidierung)
+//
+//  Version : 1.0-WH
+//  Autor   : PaiMei Trading Tools
+// ============================================================
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Drawing;
+using System.Linq;
+using System.Net.Http;
+using System.Text;
+using System.Threading.Tasks;
+using ATAS.Indicators;
+using OFT.Rendering.Context;
+using OFT.Rendering.Settings;
+using OFT.Rendering.Tools;
+
+/// <summary>Auswählbarer Zeitrahmen für das Volumenprofil.</summary>
+public enum PeriodSizeHvn
+{
+    [Display(Name = "M5  (5 Minuten)")]  M5  = 5,
+    [Display(Name = "M15 (15 Minuten)")] M15 = 15,
+    [Display(Name = "M30 (30 Minuten)")] M30 = 30,
+    [Display(Name = "H1  (1 Stunde)")]   H1  = 60,
+}
+
+[DisplayName("HVN/LVN Levels WH")]
+[Category("PaiMei")]
+[Description("HVN/LVN Levels mit Webhook – sendet Touch/Close-Above-Events an n8n.")]
+public class HvnLvnLevelsWH : Indicator
+{
+    // ─────────────────────────────────────────────
+    //  Statischer HttpClient
+    // ─────────────────────────────────────────────
+
+    private static readonly HttpClient _http = new HttpClient
+    {
+        Timeout = TimeSpan.FromSeconds(5)
+    };
+
+    // ─────────────────────────────────────────────
+    //  Interne Typen
+    // ─────────────────────────────────────────────
+
+    private class PeriodData
+    {
+        public int      StartBar;
+        public int      EndBar;
+        public DateTime PeriodStart;
+    }
+
+    private class LevelInfo
+    {
+        public decimal Price;
+        public long    Volume;
+        public bool    IsHvn;
+        public bool    IsLive;
+        public int     RayStartBar;
+    }
+
+    // ─────────────────────────────────────────────
+    //  Parameter
+    // ─────────────────────────────────────────────
+
+    private int           _lookbackPeriods   = 3;
+    private int           _hvnCount          = 2;
+    private int           _lvnCount          = 2;
+    private float         _vaPercent         = 70f;
+    private bool          _showCurrentPeriod = true;
+    private PeriodSizeHvn _periodSize        = PeriodSizeHvn.M15;
+    private Color _hvnColor     = Color.FromArgb(210, 0, 220, 80);
+    private Color _lvnColor     = Color.FromArgb(210, 220, 60, 60);
+    private Color _hvnLiveColor = Color.FromArgb(130, 0, 220, 80);
+    private Color _lvnLiveColor = Color.FromArgb(130, 220, 60, 60);
+    private int   _lineWidth    = 1;
+    private bool  _showLabels   = true;
+
+    // Webhook
+    private bool   _useWebhook = false;
+    private string _webhookUrl = "https://n8n.srv1386793.hstgr.cloud/webhook/hvnlvnwh";
+
+    [Display(Name = "Zeitrahmen", GroupName = "Parameter", Order = 0)]
+    public PeriodSizeHvn PeriodTimeframe
+    { get => _periodSize; set { _periodSize = value; RecalculateValues(); } }
+
+    [Display(Name = "Lookback-Perioden", GroupName = "Parameter", Order = 1)]
+    [Range(1, 50)]
+    public int LookbackPeriods
+    { get => _lookbackPeriods; set { _lookbackPeriods = Math.Max(1, value); RecalculateValues(); } }
+
+    [Display(Name = "Anzahl HVN pro Periode", GroupName = "Parameter", Order = 2)]
+    [Range(1, 10)]
+    public int HvnCount
+    { get => _hvnCount; set { _hvnCount = Math.Max(1, value); RecalculateValues(); } }
+
+    [Display(Name = "Anzahl LVN pro Periode", GroupName = "Parameter", Order = 3)]
+    [Range(1, 10)]
+    public int LvnCount
+    { get => _lvnCount; set { _lvnCount = Math.Max(1, value); RecalculateValues(); } }
+
+    [Display(Name = "Value Area %", GroupName = "Parameter", Order = 4)]
+    [Range(10f, 99f)]
+    public float VaPercent
+    { get => _vaPercent; set { _vaPercent = value; RecalculateValues(); } }
+
+    [Display(Name = "Aktuelle Periode anzeigen", GroupName = "Parameter", Order = 5)]
+    public bool ShowCurrentPeriod
+    { get => _showCurrentPeriod; set { _showCurrentPeriod = value; RecalculateValues(); } }
+
+    [Display(Name = "HVN-Farbe",          GroupName = "Darstellung", Order = 10)]
+    public Color HvnColor     { get => _hvnColor;     set { _hvnColor     = value; } }
+
+    [Display(Name = "LVN-Farbe",          GroupName = "Darstellung", Order = 11)]
+    public Color LvnColor     { get => _lvnColor;     set { _lvnColor     = value; } }
+
+    [Display(Name = "HVN-Farbe (laufend)", GroupName = "Darstellung", Order = 12)]
+    public Color HvnLiveColor { get => _hvnLiveColor; set { _hvnLiveColor = value; } }
+
+    [Display(Name = "LVN-Farbe (laufend)", GroupName = "Darstellung", Order = 13)]
+    public Color LvnLiveColor { get => _lvnLiveColor; set { _lvnLiveColor = value; } }
+
+    [Display(Name = "Liniendicke",        GroupName = "Darstellung", Order = 14)]
+    [Range(1, 5)]
+    public int LineWidth      { get => _lineWidth;    set { _lineWidth    = value; } }
+
+    [Display(Name = "Labels anzeigen",    GroupName = "Darstellung", Order = 15)]
+    public bool ShowLabels    { get => _showLabels;   set { _showLabels   = value; } }
+
+    [Display(Name = "Webhook aktiv?", GroupName = "Webhook", Order = 20)]
+    public bool UseWebhook
+    { get => _useWebhook; set { _useWebhook = value; RecalculateValues(); } }
+
+    [Display(Name = "Webhook URL", GroupName = "Webhook", Order = 21)]
+    public string WebhookUrl
+    { get => _webhookUrl; set { _webhookUrl = value; RecalculateValues(); } }
+
+    // ─────────────────────────────────────────────
+    //  State
+    // ─────────────────────────────────────────────
+
+    private List<LevelInfo>   _levels      = new List<LevelInfo>();
+    private HashSet<decimal>  _touched     = new HashSet<decimal>(); // Levels die berührt wurden
+    private int               _lastBar     = -1;
+
+    // ─────────────────────────────────────────────
+    //  Konstruktor
+    // ─────────────────────────────────────────────
+
+    public HvnLvnLevelsWH() : base(true)
+    {
+        DenyToChangePanel   = true;
+        EnableCustomDrawing = true;
+        SubscribeToDrawingEvents(DrawingLayouts.Historical);
+    }
+
+    // ─────────────────────────────────────────────
+    //  Berechnung
+    // ─────────────────────────────────────────────
+
+    protected override void OnCalculate(int bar, decimal value)
+    {
+        // ── Level-Rebuild (nur vorletzter Bar) ───────────────────────────
+        if (bar == CurrentBar - 1)
+        {
+            _levels.Clear();
+            _touched.Clear(); // Levels resetten wenn neuer Bar beginnt
+
+            var allPeriods = BuildPeriods();
+
+            var completed = allPeriods
+                .Where(p => p.EndBar < CurrentBar - 1)
+                .OrderByDescending(p => p.StartBar)
+                .Take(_lookbackPeriods)
+                .ToList();
+
+            foreach (var period in completed)
+                ProcessPeriod(period, isLive: false);
+
+            if (_showCurrentPeriod)
+            {
+                var livePeriod = allPeriods
+                    .Where(p => p.EndBar >= CurrentBar - 1)
+                    .OrderByDescending(p => p.StartBar)
+                    .FirstOrDefault();
+
+                if (livePeriod != null)
+                    ProcessPeriod(livePeriod, isLive: true);
+            }
+        }
+
+        // ── Webhook: Price-Event-Erkennung (nur auf aktuellem Bar) ────────
+        if (bar == CurrentBar && _lastBar != bar && _useWebhook
+            && !string.IsNullOrEmpty(_webhookUrl) && _levels.Count > 0)
+        {
+            _lastBar = bar;
+
+            var candle = GetCandle(bar);
+            decimal hi = candle.High;
+            decimal lo = candle.Low;
+            decimal cl = candle.Close;
+
+            foreach (var level in _levels)
+            {
+                decimal price = level.Price;
+                string  type  = level.IsHvn ? "HVN" : "LVN";
+
+                // Touch: Kerze berührt oder durchsticht das Level
+                bool isTouched = lo <= price && price <= hi;
+
+                // Close Above: Kerze schließt über einem zuvor berührten Level
+                bool isCloseAbove = _touched.Contains(price) && cl > price;
+
+                if (isTouched && !_touched.Contains(price))
+                {
+                    _touched.Add(price);
+                    _ = SendWebhookAsync("touch", type, price, level.Volume, hi, lo, cl, level.IsLive);
+                }
+                else if (isCloseAbove)
+                {
+                    _touched.Remove(price); // Reset damit nächste Touch-Session sauber startet
+                    _ = SendWebhookAsync("close_above", type, price, level.Volume, hi, lo, cl, level.IsLive);
+                }
+            }
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    //  Perioden-Verarbeitung
+    // ─────────────────────────────────────────────
+
+    private void ProcessPeriod(PeriodData period, bool isLive = false)
+    {
+        var profile = AggregateVolumeProfile(period.StartBar, period.EndBar);
+
+        if (profile.Count < 5)
+            return;
+
+        long totalVolume = profile.Values.Sum();
+        if (totalVolume == 0)
+            return;
+
+        var sortedPrices = profile.Keys.OrderBy(p => p).ToList();
+
+        decimal poc    = profile.OrderByDescending(kv => kv.Value).First().Key;
+        int     pocIdx = sortedPrices.IndexOf(poc);
+
+        long targetVolume = (long)(totalVolume * _vaPercent / 100f);
+        long accumulated  = profile[poc];
+        int  lo           = pocIdx - 1;
+        int  hi           = pocIdx + 1;
+        int  vaLoIdx      = pocIdx;
+        int  vaHiIdx      = pocIdx;
+
+        while (accumulated < targetVolume && (lo >= 0 || hi < sortedPrices.Count))
+        {
+            long loVol = lo >= 0                 ? profile[sortedPrices[lo]] : 0L;
+            long hiVol = hi < sortedPrices.Count ? profile[sortedPrices[hi]] : 0L;
+
+            if (loVol >= hiVol && lo >= 0)
+            { accumulated += loVol; vaLoIdx = lo; lo--; }
+            else if (hi < sortedPrices.Count)
+            { accumulated += hiVol; vaHiIdx = hi; hi++; }
+            else break;
+        }
+
+        var hvnCandidates = new List<(decimal price, long vol)>();
+        var lvnCandidates = new List<(decimal price, long vol)>();
+
+        for (int i = vaLoIdx + 1; i < vaHiIdx; i++)
+        {
+            long vCurr = profile[sortedPrices[i]];
+            long vPrev = profile[sortedPrices[i - 1]];
+            long vNext = profile[sortedPrices[i + 1]];
+
+            if (vCurr > vPrev && vCurr > vNext)
+                hvnCandidates.Add((sortedPrices[i], vCurr));
+            else if (vCurr < vPrev && vCurr < vNext)
+                lvnCandidates.Add((sortedPrices[i], vCurr));
+        }
+
+        foreach (var hvn in hvnCandidates.OrderByDescending(x => x.vol).Take(_hvnCount))
+            _levels.Add(new LevelInfo { Price = hvn.price, Volume = hvn.vol, IsHvn = true,  IsLive = isLive, RayStartBar = period.EndBar });
+
+        foreach (var lvn in lvnCandidates.OrderBy(x => x.vol).Take(_lvnCount))
+            _levels.Add(new LevelInfo { Price = lvn.price, Volume = lvn.vol, IsHvn = false, IsLive = isLive, RayStartBar = period.EndBar });
+    }
+
+    // ─────────────────────────────────────────────
+    //  Hilfsmethoden
+    // ─────────────────────────────────────────────
+
+    private List<PeriodData> BuildPeriods()
+    {
+        var result = new List<PeriodData>();
+        if (CurrentBar < 2) return result;
+
+        DateTime curPeriodStart = GetPeriodStart(GetCandle(0).Time);
+        int      startBar       = 0;
+
+        for (int i = 1; i < CurrentBar; i++)
+        {
+            DateTime candlePeriodStart = GetPeriodStart(GetCandle(i).Time);
+            if (candlePeriodStart != curPeriodStart)
+            {
+                result.Add(new PeriodData { StartBar = startBar, EndBar = i - 1, PeriodStart = curPeriodStart });
+                curPeriodStart = candlePeriodStart;
+                startBar       = i;
+            }
+        }
+        result.Add(new PeriodData { StartBar = startBar, EndBar = CurrentBar - 1, PeriodStart = curPeriodStart });
+        return result;
+    }
+
+    private DateTime GetPeriodStart(DateTime t)
+    {
+        int minutes = (int)_periodSize;
+        if (minutes < 60)
+            return new DateTime(t.Year, t.Month, t.Day, t.Hour, (t.Minute / minutes) * minutes, 0);
+        else
+        {
+            int hours = minutes / 60;
+            return new DateTime(t.Year, t.Month, t.Day, (t.Hour / hours) * hours, 0, 0);
+        }
+    }
+
+    private Dictionary<decimal, long> AggregateVolumeProfile(int startBar, int endBar)
+    {
+        var     profile  = new Dictionary<decimal, long>();
+        decimal tickSize = InstrumentInfo.TickSize;
+        if (tickSize <= 0m) tickSize = 0.25m;
+
+        for (int b = startBar; b <= endBar && b < CurrentBar; b++)
+        {
+            var candle = GetCandle(b);
+            for (decimal price = candle.Low; price <= candle.High + tickSize * 0.001m; price += tickSize)
+            {
+                var pvi = candle.GetPriceVolumeInfo(price);
+                if (pvi == null) continue;
+                long vol = (long)pvi.Volume;
+                if (vol <= 0) continue;
+
+                if (profile.TryGetValue(price, out long existing))
+                    profile[price] = existing + vol;
+                else
+                    profile[price] = vol;
+            }
+        }
+        return profile;
+    }
+
+    // ─────────────────────────────────────────────
+    //  Webhook
+    // ─────────────────────────────────────────────
+
+    private async Task SendWebhookAsync(
+        string  eventType,
+        string  levelType,
+        decimal levelPrice,
+        long    levelVolume,
+        decimal high,
+        decimal low,
+        decimal close,
+        bool    isLive)
+    {
+        try
+        {
+            string symbol    = InstrumentInfo?.Instrument ?? "Unknown";
+            string timeframe = ChartInfo?.TimeFrame?.ToString() ?? "Unknown";
+            string timeUtc   = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
+
+            string json = "{"
+                + $"\"indicator\":\"HvnLvnLevelsWH\","
+                + $"\"version\":\"1.0-WH\","
+                + $"\"symbol\":\"{symbol}\","
+                + $"\"timeframe\":\"{timeframe}\","
+                + $"\"time\":\"{timeUtc}\","
+                + $"\"event\":\"{eventType}\","
+                + $"\"levelType\":\"{levelType}\","
+                + $"\"levelPrice\":{levelPrice.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)},"
+                + $"\"levelVolume\":{levelVolume},"
+                + $"\"high\":{high.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)},"
+                + $"\"low\":{low.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)},"
+                + $"\"close\":{close.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)},"
+                + $"\"isLive\":{isLive.ToString().ToLower()}"
+                + "}";
+
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            await _http.PostAsync(_webhookUrl, content).ConfigureAwait(false);
+        }
+        catch
+        {
+            // Silent fail – Chart darf nie abstürzen
+        }
+    }
+
+    // ─────────────────────────────────────────────
+    //  Rendering
+    // ─────────────────────────────────────────────
+
+    protected override void OnRender(RenderContext context, DrawingLayouts layout)
+    {
+        if (ChartInfo is null) return;
+
+        var region    = ChartInfo.Region;
+        var sigRegion = ChartInfo.ChartContainer.Region;
+
+        context.DrawString(
+            "©  Copyright Developed by PAIMEI 2026  |  HVN/LVN Levels WH  v1.0-WH",
+            new RenderFont("Arial", 9),
+            Color.FromArgb(187, 255, 255),
+            sigRegion.Left + 7,
+            sigRegion.Bottom - 95);
+
+        if (_levels == null || _levels.Count == 0) return;
+
+        var hvnPen     = new RenderPen(_hvnColor,     _lineWidth);
+        var lvnPen     = new RenderPen(_lvnColor,     _lineWidth) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dash };
+        var hvnLivePen = new RenderPen(_hvnLiveColor, _lineWidth) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
+        var lvnLivePen = new RenderPen(_lvnLiveColor, _lineWidth) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
+
+        Color hvnLabelColor     = Color.FromArgb(220, _hvnColor.R,     _hvnColor.G,     _hvnColor.B);
+        Color lvnLabelColor     = Color.FromArgb(220, _lvnColor.R,     _lvnColor.G,     _lvnColor.B);
+        Color hvnLiveLabelColor = Color.FromArgb(150, _hvnLiveColor.R, _hvnLiveColor.G, _hvnLiveColor.B);
+        Color lvnLiveLabelColor = Color.FromArgb(150, _lvnLiveColor.R, _lvnLiveColor.G, _lvnLiveColor.B);
+
+        var font = new RenderFont("Consolas", 7.5f);
+
+        foreach (var level in _levels)
+        {
+            int y = ChartInfo.GetYByPrice(level.Price, false);
+            if (y < region.Top || y > region.Bottom) continue;
+
+            int xStart = ChartInfo.GetXByBar(level.RayStartBar);
+            int xEnd   = region.Right;
+            if (xStart > xEnd) continue;
+            if (xStart < region.Left) xStart = region.Left;
+
+            RenderPen pen;
+            Color     labelColor;
+
+            if (level.IsLive)
+            {
+                pen        = level.IsHvn ? hvnLivePen     : lvnLivePen;
+                labelColor = level.IsHvn ? hvnLiveLabelColor : lvnLiveLabelColor;
+            }
+            else
+            {
+                pen        = level.IsHvn ? hvnPen          : lvnPen;
+                labelColor = level.IsHvn ? hvnLabelColor   : lvnLabelColor;
+            }
+
+            // Berührte Levels mit Marker kennzeichnen
+            bool isTouched = _touched.Contains(level.Price);
+
+            context.DrawLine(pen, xStart, y, xEnd, y);
+
+            if (_showLabels)
+            {
+                string tag   = level.IsLive ? "~" : "";
+                string touch = isTouched    ? " ◄" : "";
+                string label = level.IsHvn
+                    ? $"HVN{tag}  {level.Price:F2}  ({level.Volume:N0}){touch}"
+                    : $"LVN{tag}  {level.Price:F2}  ({level.Volume:N0}){touch}";
+
+                context.DrawString(label, font, labelColor, xStart + 5, y - 13);
+            }
+        }
+    }
+}

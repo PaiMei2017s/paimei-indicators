@@ -1,0 +1,4 @@
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\net6.0-windows\ZeroLagMATrendLevels.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\net6.0-windows\ZeroLagMATrendLevels.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\net6.0-windows\ZeroLagMATrendLevels.AssemblyInfo.cs
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\net6.0-windows\ZeroLagMATrendLevels.csproj.CoreCompileInputs.cache

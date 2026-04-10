@@ -1,0 +1,13 @@
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\LineOverloadCL.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\LineOverloadCL.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\LineOverloadCL.pdb
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverload.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverload.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverload.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverload.AssemblyInfo.cs
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverload.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOver.82CC9368.Up2Date
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverloadCL.dll
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\refint\LineOverloadCL.dll
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\LineOverloadCL.pdb
+F:\Documents\ATASIndicator\LineOverload\obj\Release\net10.0\ref\LineOverloadCL.dll

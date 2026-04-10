@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiMeiAutotrader\bin\Release\PaiMeiAutoTrader.deps.json
+F:\Documents\ATASIndicator\PaiMeiAutotrader\bin\Release\PaiMeiAutoTrader.dll
+F:\Documents\ATASIndicator\PaiMeiAutotrader\bin\Release\PaiMeiAutoTrader.pdb
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.dll
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\refint\PaiMeiAutoTrader.dll
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\PaiMeiAutoTrader.pdb
+F:\Documents\ATASIndicator\PaiMeiAutotrader\obj\Release\ref\PaiMeiAutoTrader.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiAutoTrader.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiAutoTrader.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiAutoTrader.pdb

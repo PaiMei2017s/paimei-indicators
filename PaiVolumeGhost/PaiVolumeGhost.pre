@@ -1,0 +1,321 @@
+// ============================================================
+// PaiVolumeGhost.cs
+// © Copyright Created by PAIMEI 2026 | Pai Volume Ghost v1.1
+// ============================================================
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Media;
+using ATAS.Indicators;
+using OFT.Rendering.Context;
+using OFT.Rendering.Tools;
+
+namespace ATAS.Indicators
+{
+    [DisplayName("Pai Volume Ghost")]
+    [Category("PaiMei")]
+    [Description("© Copyright Created by PAIMEI 2026 | Pai Volume Ghost v1.1")]
+    public class PaiVolumeGhost : Indicator
+    {
+        // ── General ─────────────────────────────────────────────────────────────────
+
+        [Display(Name = "Bars per Profile", GroupName = "General", Order = 1)]
+        [Range(5, 500)]
+        public int ProfileBars { get; set; } = 15;
+
+        [Display(Name = "Profile Width Factor (%)", GroupName = "General", Order = 2)]
+        [Range(10, 200)]
+        public int WidthFactor { get; set; } = 100;
+
+        [Display(Name = "Bar Transparency (0=opaque 200=transparent)", GroupName = "General", Order = 3)]
+        [Range(0, 200)]
+        public int BarTransparency { get; set; } = 120;
+
+        [Display(Name = "Label Font Size", GroupName = "General", Order = 4)]
+        [Range(6, 20)]
+        public int LabelFontSize { get; set; } = 9;
+
+        // ── POC ─────────────────────────────────────────────────────────────────────
+
+        [Display(Name = "Show POC Line", GroupName = "POC", Order = 10)]
+        public bool ShowPoc { get; set; } = true;
+
+        [Display(Name = "POC Line Width", GroupName = "POC", Order = 11)]
+        [Range(1, 5)]
+        public int PocLineWidth { get; set; } = 2;
+
+        [Display(Name = "POC Color", GroupName = "POC", Order = 12)]
+        public System.Windows.Media.Color PocLineColor { get; set; } = System.Windows.Media.Colors.Yellow;
+
+        // ── Value Area ───────────────────────────────────────────────────────────────
+
+        [Display(Name = "Show VAH / VAL Lines", GroupName = "Value Area", Order = 20)]
+        public bool ShowVa { get; set; } = true;
+
+        [Display(Name = "Value Area %", GroupName = "Value Area", Order = 21)]
+        [Range(50, 95)]
+        public int ValueAreaPct { get; set; } = 70;
+
+        [Display(Name = "VAH / VAL Line Width", GroupName = "Value Area", Order = 22)]
+        [Range(1, 5)]
+        public int VaLineWidth { get; set; } = 1;
+
+        [Display(Name = "VAH Color", GroupName = "Value Area", Order = 23)]
+        public System.Windows.Media.Color VahColor { get; set; } = System.Windows.Media.Colors.LimeGreen;
+
+        [Display(Name = "VAL Color", GroupName = "Value Area", Order = 24)]
+        public System.Windows.Media.Color ValColor { get; set; } = System.Windows.Media.Colors.OrangeRed;
+
+        [Display(Name = "Show Value Area Fill", GroupName = "Value Area", Order = 25)]
+        public bool ShowVaFill { get; set; } = true;
+
+        [Display(Name = "Fill Color", GroupName = "Value Area", Order = 26)]
+        public System.Windows.Media.Color VaFillColor { get; set; } = System.Windows.Media.Colors.CornflowerBlue;
+
+        [Display(Name = "Fill Transparency (0=opaque 200=transparent)", GroupName = "Value Area", Order = 27)]
+        [Range(0, 200)]
+        public int FillTransparency { get; set; } = 180;
+
+        // ── Colors ──────────────────────────────────────────────────────────────────
+
+        [Display(Name = "Bar Color", GroupName = "Colors", Order = 30)]
+        public System.Windows.Media.Color BarColorUp { get; set; } = System.Windows.Media.Colors.DodgerBlue;
+
+        [Display(Name = "POC Bar Color", GroupName = "Colors", Order = 31)]
+        public System.Windows.Media.Color BarColorDown { get; set; } = System.Windows.Media.Colors.OrangeRed;
+
+        [Display(Name = "Use Single Color", GroupName = "Colors", Order = 32)]
+        public bool UseSingleColor { get; set; } = false;
+
+        // ── Fields ──────────────────────────────────────────────────────────────────
+
+        private decimal _tickSize    = 0.25m;
+        private readonly Dictionary<decimal, decimal> _profile = new();
+        private decimal _pocPrice    = decimal.MinValue;
+        private decimal _vahPrice    = decimal.MinValue;
+        private decimal _valPrice    = decimal.MinValue;
+        private decimal _maxVolume   = 0;
+        private int     _lastBuiltAt = -1;
+
+        // ── Constructor ─────────────────────────────────────────────────────────────
+
+        public PaiVolumeGhost()
+        {
+            EnableCustomDrawing = true;
+            SubscribeToDrawingEvents(DrawingLayouts.Final);
+            DenyToChangePanel = true;
+        }
+
+        // ── VAH/VAL Calculation (70% rule) ──────────────────────────────────────────
+
+        private void CalcValueArea()
+        {
+            if (_profile.Count == 0 || _pocPrice == decimal.MinValue) return;
+
+            decimal totalVol  = _profile.Values.Sum();
+            decimal targetVol = totalVol * ValueAreaPct / 100m;
+            decimal vaVol     = _profile.TryGetValue(_pocPrice, out var pocVol) ? pocVol : 0;
+
+            decimal vah = _pocPrice;
+            decimal val = _pocPrice;
+
+            // Expand upward and downward from POC until 70% reached
+            // Classic method: compare single-tick additions up vs down, take larger
+            decimal upPrice   = _pocPrice + _tickSize;
+            decimal downPrice = _pocPrice - _tickSize;
+
+            while (vaVol < targetVol)
+            {
+                decimal volUp   = _profile.TryGetValue(upPrice,   out var vu) ? vu : 0;
+                decimal volDown = _profile.TryGetValue(downPrice,  out var vd) ? vd : 0;
+
+                bool canUp   = upPrice   <= (_profile.Keys.Max());
+                bool canDown = downPrice >= (_profile.Keys.Min());
+
+                if (!canUp && !canDown) break;
+
+                if (canUp && (!canDown || volUp >= volDown))
+                {
+                    vaVol  += volUp;
+                    vah     = upPrice;
+                    upPrice += _tickSize;
+                }
+                else
+                {
+                    vaVol    += volDown;
+                    val       = downPrice;
+                    downPrice -= _tickSize;
+                }
+            }
+
+            _vahPrice = vah;
+            _valPrice = val;
+        }
+
+        // ── OnCalculate ─────────────────────────────────────────────────────────────
+
+        protected override void OnCalculate(int bar, decimal value)
+        {
+            if (bar == 0)
+            {
+                _profile.Clear();
+                _pocPrice    = decimal.MinValue;
+                _vahPrice    = decimal.MinValue;
+                _valPrice    = decimal.MinValue;
+                _maxVolume   = 0;
+                _lastBuiltAt = -1;
+
+                if (InstrumentInfo != null && InstrumentInfo.TickSize > 0)
+                    _tickSize = (decimal)InstrumentInfo.TickSize;
+            }
+
+            if (bar != CurrentBar - 1) return;
+
+            // Feste Perioden-Grenze
+            int periodIndex = bar / ProfileBars;
+            int vp2Start    = periodIndex * ProfileBars;
+            int vpStart     = vp2Start - ProfileBars;
+            int vpEnd       = vp2Start - 1;
+
+            if (vpStart < 0 || vpEnd < 0) return;
+            if (_lastBuiltAt == vpEnd) return;
+
+            _profile.Clear();
+            _pocPrice  = decimal.MinValue;
+            _vahPrice  = decimal.MinValue;
+            _valPrice  = decimal.MinValue;
+            _maxVolume = 0;
+
+            for (int b = vpStart; b <= vpEnd; b++)
+            {
+                var c = GetCandle(b);
+                for (decimal p = c.Low; p <= c.High; p += _tickSize)
+                {
+                    var info = c.GetPriceVolumeInfo(p);
+                    if (info == null) continue;
+
+                    if (!_profile.TryGetValue(p, out var vol))
+                        _profile[p] = info.Volume;
+                    else
+                        _profile[p] = vol + info.Volume;
+                }
+            }
+
+            // POC
+            foreach (var kv in _profile)
+            {
+                if (kv.Value > _maxVolume)
+                {
+                    _maxVolume = kv.Value;
+                    _pocPrice  = kv.Key;
+                }
+            }
+
+            // VAH / VAL
+            CalcValueArea();
+
+            _lastBuiltAt = vpEnd;
+        }
+
+        // ── OnRender ────────────────────────────────────────────────────────────────
+
+        protected override void OnRender(RenderContext context, DrawingLayouts layout)
+        {
+            if (_profile.Count == 0 || _maxVolume <= 0) return;
+
+            int lastBar = CurrentBar - 1;
+            if (lastBar < 0) return;
+
+            int periodIndex = lastBar / ProfileBars;
+            int vp2Start    = periodIndex * ProfileBars;
+            int xAnchor     = ChartInfo!.GetXByBar(vp2Start);
+
+            int barPxWidth  = (int)ChartInfo!.PriceChartContainer.BarsWidth;
+            int vpPixelW    = Math.Max(1, ProfileBars * barPxWidth);
+            int maxBarWidth = (int)(vpPixelW * WidthFactor / 100.0);
+
+            int alpha     = Math.Clamp(255 - BarTransparency, 20, 255);
+            var colorUp   = System.Drawing.Color.FromArgb(alpha, BarColorUp.R,   BarColorUp.G,   BarColorUp.B);
+            var colorDown = System.Drawing.Color.FromArgb(alpha, BarColorDown.R, BarColorDown.G, BarColorDown.B);
+            var font      = new RenderFont("Arial", LabelFontSize);
+
+            // ── Value Area Fill (hinter Balken zeichnen) ──────────────────────────
+            if (ShowVaFill && _vahPrice != decimal.MinValue && _valPrice != decimal.MinValue)
+            {
+                int yVah      = ChartInfo!.GetYByPrice(_vahPrice, false);
+                int yVal      = ChartInfo!.GetYByPrice(_valPrice, false);
+                if (yVah > yVal) { int t = yVah; yVah = yVal; yVal = t; }
+                int fillAlpha = Math.Clamp(255 - FillTransparency, 10, 255);
+                var fillColor = System.Drawing.Color.FromArgb(fillAlpha, VaFillColor.R, VaFillColor.G, VaFillColor.B);
+                var fillRect  = new System.Drawing.Rectangle(xAnchor, yVah, maxBarWidth, yVal - yVah);
+                context.FillRectangle(fillColor, fillRect);
+            }
+
+            // ── Volume Bars ───────────────────────────────────────────────────────
+            foreach (var kv in _profile)
+            {
+                decimal price = kv.Key;
+                decimal vol   = kv.Value;
+                int     barW  = (int)Math.Round((double)(vol / _maxVolume) * maxBarWidth);
+                if (barW < 1) barW = 1;
+
+                int y1 = ChartInfo!.GetYByPrice(price,             false);
+                int y2 = ChartInfo!.GetYByPrice(price + _tickSize, false);
+                if (y1 > y2) { int t = y1; y1 = y2; y2 = t; }
+                int barHeight = Math.Max(1, y2 - y1);
+
+                var barRect  = new System.Drawing.Rectangle(xAnchor, y1, barW, barHeight);
+                var barColor = UseSingleColor ? colorUp : (price == _pocPrice ? colorDown : colorUp);
+                context.FillRectangle(barColor, barRect);
+            }
+
+            // ── POC Line ─────────────────────────────────────────────────────────
+            if (ShowPoc && _pocPrice != decimal.MinValue)
+            {
+                int yPoc   = ChartInfo!.GetYByPrice(_pocPrice, false);
+                var pocPen = new RenderPen(ToDrawingColor(PocLineColor), PocLineWidth);
+                context.DrawLine(pocPen, xAnchor, yPoc, xAnchor + maxBarWidth, yPoc);
+                DrawLabel(context, font, PocLineColor, $"Ghost POC  {_pocPrice:F2}", xAnchor + maxBarWidth + 4, yPoc);
+            }
+
+            // ── VAH Line ─────────────────────────────────────────────────────────
+            if (ShowVa && _vahPrice != decimal.MinValue)
+            {
+                int yVah   = ChartInfo!.GetYByPrice(_vahPrice, false);
+                var vahPen = new RenderPen(ToDrawingColor(VahColor), VaLineWidth);
+                context.DrawLine(vahPen, xAnchor, yVah, xAnchor + maxBarWidth, yVah);
+                DrawLabel(context, font, VahColor, $"Ghost VAH  {_vahPrice:F2}", xAnchor + maxBarWidth + 4, yVah);
+            }
+
+            // ── VAL Line ─────────────────────────────────────────────────────────
+            if (ShowVa && _valPrice != decimal.MinValue)
+            {
+                int yVal   = ChartInfo!.GetYByPrice(_valPrice, false);
+                var valPen = new RenderPen(ToDrawingColor(ValColor), VaLineWidth);
+                context.DrawLine(valPen, xAnchor, yVal, xAnchor + maxBarWidth, yVal);
+                DrawLabel(context, font, ValColor, $"Ghost VAL  {_valPrice:F2}", xAnchor + maxBarWidth + 4, yVal);
+            }
+        }
+
+        // ── Label Helper ────────────────────────────────────────────────────────────
+
+        private void DrawLabel(RenderContext context, RenderFont font,
+            System.Windows.Media.Color color, string label, int lx, int ly)
+        {
+            var sz     = context.MeasureString(label, font);
+            ly        -= (int)sz.Height / 2;
+            var bgRect = new System.Drawing.Rectangle(lx - 2, ly - 1, (int)sz.Width + 4, (int)sz.Height + 2);
+            context.FillRectangle(System.Drawing.Color.FromArgb(170, 10, 10, 10), bgRect);
+            context.DrawString(label, font, ToDrawingColor(color), lx, ly);
+        }
+
+        // ── Color Helper ────────────────────────────────────────────────────────────
+
+        private static System.Drawing.Color ToDrawingColor(System.Windows.Media.Color c)
+            => System.Drawing.Color.FromArgb(c.A, c.R, c.G, c.B);
+    }
+}

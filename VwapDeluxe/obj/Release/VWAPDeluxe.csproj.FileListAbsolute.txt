@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\VWAPDeluxe\bin\Release\VWAPDeluxe.deps.json
+F:\Documents\ATASIndicator\VWAPDeluxe\bin\Release\VWAPDeluxe.dll
+F:\Documents\ATASIndicator\VWAPDeluxe\bin\Release\VWAPDeluxe.pdb
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.AssemblyInfo.cs
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.dll
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\refint\VWAPDeluxe.dll
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\VWAPDeluxe.pdb
+F:\Documents\ATASIndicator\VWAPDeluxe\obj\Release\ref\VWAPDeluxe.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\VWAPDeluxe.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\VWAPDeluxe.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\VWAPDeluxe.pdb

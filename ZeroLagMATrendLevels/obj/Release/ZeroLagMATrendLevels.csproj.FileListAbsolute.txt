@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.AssemblyInfo.cs
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\bin\Release\ZeroLagMATrendLevels.deps.json
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\bin\Release\ZeroLagMATrendLevels.dll
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\bin\Release\ZeroLagMATrendLevels.pdb
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.dll
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\refint\ZeroLagMATrendLevels.dll
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ZeroLagMATrendLevels.pdb
+F:\Documents\ATASIndicator\ZeroLagMATrendLevels\obj\Release\ref\ZeroLagMATrendLevels.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ZeroLagMATrendLevels.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ZeroLagMATrendLevels.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\ZeroLagMATrendLevels.pdb

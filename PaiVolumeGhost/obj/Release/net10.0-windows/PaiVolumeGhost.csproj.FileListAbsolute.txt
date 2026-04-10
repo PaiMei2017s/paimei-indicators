@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiVolumeGhost\bin\Release\net10.0-windows\PaiVolumeGhost.deps.json
+F:\Documents\ATASIndicator\PaiVolumeGhost\bin\Release\net10.0-windows\PaiVolumeGhost.dll
+F:\Documents\ATASIndicator\PaiVolumeGhost\bin\Release\net10.0-windows\PaiVolumeGhost.pdb
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.dll
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\refint\PaiVolumeGhost.dll
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\PaiVolumeGhost.pdb
+F:\Documents\ATASIndicator\PaiVolumeGhost\obj\Release\net10.0-windows\ref\PaiVolumeGhost.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiVolumeGhost.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiVolumeGhost.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiVolumeGhost.pdb

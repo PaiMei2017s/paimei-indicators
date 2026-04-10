@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiFib\bin\Release\PaiFib.deps.json
+F:\Documents\ATASIndicator\PaiFib\bin\Release\PaiFib.dll
+F:\Documents\ATASIndicator\PaiFib\bin\Release\PaiFib.pdb
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.dll
+F:\Documents\ATASIndicator\PaiFib\obj\Release\refint\PaiFib.dll
+F:\Documents\ATASIndicator\PaiFib\obj\Release\PaiFib.pdb
+F:\Documents\ATASIndicator\PaiFib\obj\Release\ref\PaiFib.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiFib.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiFib.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiFib.pdb

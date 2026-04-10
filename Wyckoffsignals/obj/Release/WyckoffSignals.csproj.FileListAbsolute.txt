@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.AssemblyInfo.cs
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\WyckoffSignals\bin\Release\WyckoffSignals.deps.json
+F:\Documents\ATASIndicator\WyckoffSignals\bin\Release\WyckoffSignals.dll
+F:\Documents\ATASIndicator\WyckoffSignals\bin\Release\WyckoffSignals.pdb
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.dll
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\refint\WyckoffSignals.dll
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\WyckoffSignals.pdb
+F:\Documents\ATASIndicator\WyckoffSignals\obj\Release\ref\WyckoffSignals.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WyckoffSignals.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WyckoffSignals.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\WyckoffSignals.pdb

@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiAbsorptionLive\bin\Release\PaiAbsorptionLive.deps.json
+F:\Documents\ATASIndicator\PaiAbsorptionLive\bin\Release\PaiAbsorptionLive.dll
+F:\Documents\ATASIndicator\PaiAbsorptionLive\bin\Release\PaiAbsorptionLive.pdb
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.dll
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\refint\PaiAbsorptionLive.dll
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\PaiAbsorptionLive.pdb
+F:\Documents\ATASIndicator\PaiAbsorptionLive\obj\Release\ref\PaiAbsorptionLive.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAbsorptionLive.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAbsorptionLive.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiAbsorptionLive.pdb

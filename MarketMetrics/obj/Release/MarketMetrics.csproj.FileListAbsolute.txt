@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\MarketMetrics\bin\Release\MarketMetrics.deps.json
+F:\Documents\ATASIndicator\MarketMetrics\bin\Release\MarketMetrics.dll
+F:\Documents\ATASIndicator\MarketMetrics\bin\Release\MarketMetrics.pdb
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.AssemblyInfo.cs
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.dll
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\refint\MarketMetrics.dll
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\MarketMetrics.pdb
+F:\Documents\ATASIndicator\MarketMetrics\obj\Release\ref\MarketMetrics.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\MarketMetrics.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\MarketMetrics.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\MarketMetrics.pdb

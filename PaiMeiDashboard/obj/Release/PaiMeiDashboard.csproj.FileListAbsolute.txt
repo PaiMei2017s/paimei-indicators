@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiMeiDashboard\bin\Release\PaiMeiDashboard.deps.json
+F:\Documents\ATASIndicator\PaiMeiDashboard\bin\Release\PaiMeiDashboard.dll
+F:\Documents\ATASIndicator\PaiMeiDashboard\bin\Release\PaiMeiDashboard.pdb
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.dll
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\refint\PaiMeiDashboard.dll
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\PaiMeiDashboard.pdb
+F:\Documents\ATASIndicator\PaiMeiDashboard\obj\Release\ref\PaiMeiDashboard.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiDashboard.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiDashboard.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiMeiDashboard.pdb

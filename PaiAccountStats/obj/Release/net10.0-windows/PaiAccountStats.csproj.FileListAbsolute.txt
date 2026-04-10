@@ -1,0 +1,4 @@
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\net10.0-windows\PaiAccountStats.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\net10.0-windows\PaiAccountStats.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\net10.0-windows\PaiAccountStats.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiAccountStats\obj\Release\net10.0-windows\PaiAccountStats.csproj.CoreCompileInputs.cache

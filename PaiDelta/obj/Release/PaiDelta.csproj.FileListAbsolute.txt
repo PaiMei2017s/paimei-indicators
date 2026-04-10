@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\PaiDelta\bin\Release\PaiDelta.deps.json
+F:\Documents\ATASIndicator\PaiDelta\bin\Release\PaiDelta.dll
+F:\Documents\ATASIndicator\PaiDelta\bin\Release\PaiDelta.pdb
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.AssemblyInfo.cs
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.dll
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\refint\PaiDelta.dll
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\PaiDelta.pdb
+F:\Documents\ATASIndicator\PaiDelta\obj\Release\ref\PaiDelta.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiDelta.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiDelta.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\PaiDelta.pdb

@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.AssemblyInfo.cs
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\IsolatedPocMtf\bin\Release\IsolatedPocMtf.deps.json
+F:\Documents\ATASIndicator\IsolatedPocMtf\bin\Release\IsolatedPocMtf.dll
+F:\Documents\ATASIndicator\IsolatedPocMtf\bin\Release\IsolatedPocMtf.pdb
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.dll
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\refint\IsolatedPocMtf.dll
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\IsolatedPocMtf.pdb
+F:\Documents\ATASIndicator\IsolatedPocMtf\obj\Release\ref\IsolatedPocMtf.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\IsolatedPocMtf.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\IsolatedPocMtf.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\IsolatedPocMtf.pdb

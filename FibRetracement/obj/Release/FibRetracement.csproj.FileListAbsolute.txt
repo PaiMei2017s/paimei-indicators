@@ -1,0 +1,15 @@
+F:\Documents\ATASIndicator\FibRetracement\bin\Release\FibRetracement.deps.json
+F:\Documents\ATASIndicator\FibRetracement\bin\Release\FibRetracement.dll
+F:\Documents\ATASIndicator\FibRetracement\bin\Release\FibRetracement.pdb
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.csproj.AssemblyReference.cache
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.GeneratedMSBuildEditorConfig.editorconfig
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.AssemblyInfoInputs.cache
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.AssemblyInfo.cs
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.csproj.CoreCompileInputs.cache
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.dll
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\refint\FibRetracement.dll
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\FibRetracement.pdb
+F:\Documents\ATASIndicator\FibRetracement\obj\Release\ref\FibRetracement.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\FibRetracement.deps.json
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\FibRetracement.dll
+C:\Users\Bernd Schweigert\AppData\Roaming\ATAS\Indicators\FibRetracement.pdb

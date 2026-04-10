@@ -1,0 +1,5 @@
+F:\documents\ATASindicator\LineOverload\obj\Debug\net6.0\LineOverload.csproj.AssemblyReference.cache
+F:\documents\ATASindicator\LineOverload\obj\Debug\net6.0\LineOverload.GeneratedMSBuildEditorConfig.editorconfig
+F:\documents\ATASindicator\LineOverload\obj\Debug\net6.0\LineOverload.AssemblyInfoInputs.cache
+F:\documents\ATASindicator\LineOverload\obj\Debug\net6.0\LineOverload.AssemblyInfo.cs
+F:\documents\ATASindicator\LineOverload\obj\Debug\net6.0\LineOverload.csproj.CoreCompileInputs.cache
